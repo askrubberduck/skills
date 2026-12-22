@@ -8,12 +8,9 @@ description: Find the hole in the plan before building over it; assumptions and 
 Produce a plan that someone can execute and verify. Each unit must change a required outcome or
 resolve an uncertainty that blocks one. Agreement among planners does not establish feasibility.
 
-Follow the user's language unless they ask otherwise. Keep commands, paths, identifiers,
-quoted errors and machine-readable verdicts unchanged; the duck asks for evidence in any language.
-Before a step that requires the procedure of a skill, load that skill. Follow its named section
-within existing authority. A conditional or routing mention needs no load until it applies.
-A plan does not authorize implementation or publication. Return to an executing caller, which
-continues within existing authority. A standalone planning request ends with the plan.
+Load a linked skill before you follow its named part, within existing authority. A plan authorizes
+nothing until the owner approves it. Return to an executing caller, which continues within existing
+authority. A standalone planning request ends with the plan.
 
 ## Start from the actual decision
 
@@ -22,10 +19,9 @@ Reuse the outcome, constraints, affected flow and decisions that
 `duck-frame` for the unsettled design before you plan dependent work. A short-form frame can take a
 short plan. Read relevant source, tests and project instructions before you name changes.
 
-Use [`duck-shape`](../duck-shape/SKILL.md) in analysis mode on proposed mechanisms, and reuse valid
-analysis. Search for existing helpers and platform capabilities. Remove speculative layers,
-migration paths, configuration and cleanup tasks that no required outcome needs. Do not defer
-structural problems that the plan introduces to a later cleanup.
+Use [`duck-shape`](../duck-shape/SKILL.md) in analysis mode on proposed mechanisms. Remove
+speculative layers, migration paths, configuration and cleanup tasks that no required outcome needs.
+Do not defer structural problems that the plan introduces to a later cleanup.
 
 ## Write executable units
 
@@ -57,8 +53,7 @@ not claim independence that did not run.
 Independent authors receive the outcome, constraints and source before they see the preferred plan.
 A critic receives the plan and seeks a concrete counterexample. Use the method that resolves the
 uncertainty; neither requires the other. Compare alternative decompositions only where they change
-feasibility, dependencies or verification. Do not blend incompatible designs to keep every
-contribution.
+feasibility, dependencies or verification.
 
 An independent participant opens with `PLAN: CONCUR` or `PLAN: OBJECT`, then numbered objections.
 Each objection names a `path:line`, an unexecuted assumption or a missing check. A result without
@@ -74,15 +69,22 @@ Remove any unit that contributes no required behavior, necessary evidence or saf
 repeated fixes at the code that owns their shared rule. Drop requirements and explanations the
 frame holds. Keep a necessary migration, compatibility boundary or rollback, even when it adds work.
 
+End a plan the owner will approve with one line that names each delivery action. Examples are
+`Delivery: commit, PR, merge on green.` and `Delivery: local changes only.` Take it from the owner's
+words. If they named no endpoint, propose one as `Delivery: <actions> (proposed)`, and say that
+approval of the plan authorizes it. Name a release or a deployment there only if the owner asked for
+it. A commit, push, PR, merge, release or other publication named only elsewhere in the plan stays
+unauthorized.
+
 Return READY when units and checks are actionable with no substantiated blocker. Otherwise, name the
 refuted premise, missing evidence or owner decision and the dependent work. Report actual
 challenge participants and unresolved findings. Label a solo draft as solo.
 
-Bound critique before dispatch: `[bounds].plan_rounds` (default 2), which `dispatch.py` enforces on
-dispatched rounds, unless the owner sets another limit. Another round needs new evidence or a
+Bound critique before dispatch: `[bounds].plan_rounds` (default 2), which `dispatch.py` enforces
+outside duckdock, unless the owner sets another limit. Another round needs new evidence or a
 materially changed approach. At the bound, stop redispatch and preserve unresolved claims.
 
 For a durable execution handoff, update one existing plan under
-[`duck-proof`](../duck-proof/SKILL.md)'s durable-home rules. A short standalone plan can stay in
-the response. Record decisive checks and disagreements, not a transcript. This plan does not
-replace a required [`duck-review`](../duck-review/SKILL.md) release gate.
+[`duck-proof`](../duck-proof/SKILL.md)'s durable-home rules. A short standalone plan can stay in the
+response. This plan does not replace a required [`duck-review`](../duck-review/SKILL.md) release
+gate.

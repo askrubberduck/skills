@@ -9,14 +9,18 @@ Remove a concrete maintenance burden without loss of required behavior. Change b
 it is explicitly in scope. Complexity is what makes code hard to change. A smaller diff or more
 impressive design is not evidence of improvement.
 
-Follow the user's language unless they ask otherwise. Keep commands, paths, identifiers,
-quoted errors and machine-readable verdicts unchanged; the duck asks for evidence in any language.
-Before a step that requires the procedure of a skill, load that skill. Follow its named section
-within existing authority. A conditional or routing mention needs no load until it applies.
+Load a linked skill before you follow its named part, within existing authority.
 
 Apply scoped local edits unless the request is report-only or analysis-only. Selected findings limit
 repairs. Report each finding as applied, skipped with its reason, or parked. Continue through
 verification. Commits and publication need separate authorization.
+
+## Take the goal from the owner
+
+The default goal is fewer parts to maintain, so cut. If the owner names another goal, such as
+reliability or room for a named change, that goal decides. The scope then covers what the goal
+needs, and the code may grow. Each addition must end a failure you can show or make the named change
+cheaper. The necessity checks still apply to the rest.
 
 ## Establish the scope and behavior
 
@@ -49,10 +53,10 @@ These are inspection prompts (the necessity checks), not automatic deletion rule
 
 For each material item, choose **remove**, **simplify using an existing facility**, or **keep**.
 Base the choice on a caller, contract, failure case or demonstrated change cost. "Separation of
-concerns" or a possible future use is not evidence. A single implementation can still protect a
-public API, security boundary or real platform difference. If nothing states why a mechanism
-in the history exists, trace it with [`duck-why`](../duck-why/SKILL.md) before you choose
-remove.
+concerns" or a possible future use is not evidence; a change the owner named is. A single
+implementation can still protect a public API, security boundary or real platform difference. If
+nothing states why a mechanism in the history exists, trace it with
+[`duck-why`](../duck-why/SKILL.md) before you choose remove.
 
 ## Make the smallest justified cleanup
 
@@ -60,10 +64,8 @@ Start with safe deletions. Then consolidate repeated rules where they belong: on
 and state transition. Do not create a replacement abstraction only for the cleanup. Keep
 validation, security, accessibility, recovery and necessary calibration intact.
 
-Focus each edit on one cause. Rerun affected checks before you build on a risky change.
-Comments and docstrings use [`duck-dry`](../duck-dry/SKILL.md)'s [prose
-bar](../duck-dry/references/bar.md).
-Deleted commentary neither repairs structure nor justifies another helper.
+Focus each edit on one cause. Rerun affected checks before you build on a risky change. Comments and
+docstrings use [`duck-dry`](../duck-dry/SKILL.md)'s [prose bar](../duck-dry/references/bar.md).
 
 For an explicitly requested deep simplification, or a demonstrated wrong boundary beyond local
 cleanup, use [reconstruction](references/reconstruction.md). Resolve an unsettled outcome or
@@ -78,9 +80,10 @@ touched unit without its callers open? Did a duplicate rule, state owner, order 
 unnecessary hop disappear? Do not trade obvious code for dense expressions or hidden coupling.
 
 Report material removals or simplifications, each questionable mechanism kept with its concrete
-reason, and the checks run with their limits. If no item survives inspection, unchanged code is a
-valid result. Stop when the scoped findings are resolved and affected checks pass. Another pass
-needs an unresolved defect, not a cleanup quota.
+reason, and the checks run with their limits. Give the net line delta, with tests counted apart. If
+the code grew, name the failure each addition ends or the named change it makes cheaper, and revert
+an addition that has neither. If no item survives inspection, unchanged code is a valid result. Stop
+when the scoped findings are resolved and affected checks pass.
 
 [`duck-proof`](../duck-proof/SKILL.md) can challenge a remaining contract claim. This cleanup is not
 the independent release approval that [`duck-review`](../duck-review/SKILL.md) owns.

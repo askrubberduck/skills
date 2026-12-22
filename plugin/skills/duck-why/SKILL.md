@@ -8,10 +8,7 @@ description: Name the cause of a failure before anyone writes a fix, because the
 Find the demonstrated cause of the failure and the paths it affects. Stop when the explanation
 accounts for the evidence; a typo needs no architectural diagnosis.
 
-Follow the user's language unless they ask otherwise. Keep commands, paths, identifiers,
-quoted errors and machine-readable verdicts unchanged; the duck asks for evidence in any language.
-Before a step that requires the procedure of a skill, load that skill. Follow its named section
-within existing authority. A conditional or routing mention needs no load until it applies.
+Load a linked skill before you follow its named part, within existing authority.
 
 This skill diagnoses without editing the candidate. Return the cause and repair location to the
 caller, which continues any authorized fix and verification. Do not ask again for the same local
@@ -26,8 +23,7 @@ observations from provisional explanations.
 Trace the failing path to the first point where behavior diverges from the required contract. Read
 what depends on the failing part: callers and configuration for code, citing sections and decisions
 otherwise. Classify which dependents can reach the failure and which enforce preconditions that
-prevent it. State search limits when external or dynamic callers cannot be enumerated. Shared
-code does not imply every caller is broken.
+prevent it. State search limits when external or dynamic callers cannot be enumerated.
 
 Identify the cause at the level that explains those paths. A shared rule can need one repair at its
 definition, not a guard in each caller; a wrong comparison can need only that comparison fixed. If a
@@ -39,18 +35,16 @@ If several explanations fit, run the cheapest observation that distinguishes the
 direct evidence, verify that explanation without inventing a rival. A passing general suite
 does not refute a reproducer it never exercises.
 
-Cite inspected source as source evidence, executed behavior as observation, and deductions as
-reasoning. Never describe an unexecuted prediction as observed output. Investigate additional
-errors that can affect the causal chain. Record why you ruled out a consequential competing cause.
+Never describe an unexecuted prediction as observed output.
 
 ## Trace an existing decision
 
 A question about when or why something was introduced has no failure to reproduce. Trace the
-artifact's own history: for code, `git log -S` or `-G` on the symbol and blame at the current line;
-for a document or plan, its revisions. Find where the reason was stated (description, linked
-ticket, review thread). Keep the recorded reason apart from your inference, and check it against
-today's callers and later changes. Return the introducing change, its record, the reason, and its
-status: holds, lapsed (name the change that removed it) or unknown. A lapsed reason is a
+artifact's own history. For code, use `git log -S` or `-G` on the symbol and blame at the current
+line. For a document or plan, use its revisions. Find where the reason was stated (description,
+linked ticket, review thread). Keep the recorded reason apart from your inference, and check it
+against today's callers and later changes. Return the introducing change, its record, the reason,
+and its status: holds, lapsed (name the change that removed it) or unknown. A lapsed reason is a
 finding, not a deletion; removal belongs to [`duck-shape`](../duck-shape/SKILL.md).
 
 ## Return an actionable diagnosis
@@ -65,12 +59,11 @@ For a failure, start with the cause or the unresolved question, then give:
 A repair restores the contract. Deletion of the failing file, directory or check removes the
 evidence, not the cause; do not offer it as the fix.
 
-For a cause in code landed from a reviewed candidate, add the defect, the candidate SHA the gate
-reviewed and its approving reviewers to [`duck-land`](../duck-land/SKILL.md)'s outcome record for
-that landing.
+If the cause is in code landed from a reviewed candidate, add it to
+[`duck-land`](../duck-land/SKILL.md)'s outcome record for that landing. Give the defect, the
+reviewed candidate SHA and the approving reviewers.
 
-Keep ruled-out hypotheses only when their evidence prevents a repeat of a consequential dead end.
-Do not create a design or work item to explain a local defect. An unsettled architectural contract
-belongs to [`duck-frame`](../duck-frame/SKILL.md), an owner policy choice to
-[`duck-decide`](../duck-decide/SKILL.md). [`duck-proof`](../duck-proof/SKILL.md) verifies the
-eventual repair.
+Keep ruled-out hypotheses only when their evidence prevents a repeat of a consequential dead end. An
+unsettled architectural contract belongs to [`duck-frame`](../duck-frame/SKILL.md), an owner policy
+choice to [`duck-decide`](../duck-decide/SKILL.md). [`duck-proof`](../duck-proof/SKILL.md) verifies
+the eventual repair.

@@ -5,20 +5,16 @@ description: Shrink a backlog the honest way; obsolete work out, duplicates merg
 
 # Duck Cut
 
-Challenge **every** open, blocked and deferred item with a cut bias. The goal is a smaller
-backlog, not a tidier one. A "Cut this" finding weighs the same as "do this". A disposition flow
-acts on IDs the owner names; this skill hunts.
+Challenge **every** open, blocked and deferred item with a cut bias. The goal is a smaller backlog,
+not a tidier one. If the owner names only IDs, judge only those.
 
-Follow the user's language unless they ask otherwise. Keep commands, paths, identifiers,
-quoted errors and machine-readable verdicts unchanged; the duck asks for evidence in any language.
-Before a step that requires the procedure of a skill, load that skill. Follow its named section
-within existing authority. A conditional or routing mention needs no load until it applies.
+Load a linked skill before you follow its named part, within existing authority.
 
 ## Sweep
 
 1. Run [`duck-scan`](../duck-scan/SKILL.md) to list every registry's items; it owns the registry
-   locator. Include blocked delivery items and stale active-work directories. If it is
-   missing, say so and ask once where the backlog is; never guess.
+   locator. Include blocked delivery items and stale active-work directories. If that skill is not
+   installed, say so and ask once where the backlog is; never guess.
 2. For each item, argue **against its existence** first (the existence check). Give one verdict:
    - **CLOSE NOW**: If satisfied, obsolete or superseded, close it with evidence (commit,
      shipped PR, doc), not a recollection.

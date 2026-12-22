@@ -2,7 +2,8 @@
 """Run one reviewer seat end to end and record it in the dispatch ledger: a `pending` row before
 launch, the CLI bounded by `[bounds].dispatch_timeout` with stdin closed, the output classified as a
 verdict or an outage with its cause, and the row finalized on every exit. It refuses a round past
-the recorded bound unless the owner's extension is given, and reports a candidate the seat changed.
+the recorded bound unless the owner's extension is given, a third or later review or
+disposition round without a loop diagnosis, and reports a candidate the seat changed.
 Stdlib only: no install step anywhere it runs.
 """
 
@@ -57,6 +58,7 @@ OUTAGES = (("credits", r"out of credits|insufficient credits?|credit balance"),
 WATCHDOG = "--watchdog"  # internal: dispatch.py --watchdog <row json> runs a seat's watchdog
 TOKENS = re.compile(r"tokens used\s*:?\s*(\d[\d,]*)", re.IGNORECASE)  # a count starts with a digit
 # A stage with its own ceiling counts against it; review and disposition share the round bound.
+REVIEW_STAGES = ("review", "disposition")
 STAGE_BOUNDS = {"plan": "plan_rounds", "rally": "rally_turns", "roast": "roast_passes"}
 # README's config block states these too; the distribution validator holds the two equal.
 BOUND_DEFAULTS = {"review_rounds": 3, "trust_rounds": 2, "plan_rounds": 2, "roast_passes": 2,
@@ -232,7 +234,7 @@ def classify(text: str, via: str, timed_out: bool, code: int, log: str = "") -> 
         if i not in boundaries:
             continue
         if fence is not None or quoted:
-            if VERDICT_LINE.fullmatch(line):
+            if VERDICT_LINE.fullmatch(line) or BARE_RESULT.fullmatch(line):
                 results.append(None)  # a result that may be an example cannot be dropped silently
             continue
         if match := VERDICT_LINE.fullmatch(line):
@@ -550,14 +552,24 @@ def run_seat(args) -> int:
     trust = args.trust == "1"
     key = STAGE_BOUNDS.get(args.stage, "trust_rounds" if trust else "review_rounds")
     limit = int(config.get(key, BOUND_DEFAULTS[key]))
-    # Renumbering does not reset the bound: the gate's recorded rounds count too.
+    # Renumbering, or switching between review and disposition, does not reset the bound: the
+    # gate's recorded rounds count too.
+    same = REVIEW_STAGES if args.stage in REVIEW_STAGES else (args.stage,)
     rounds = {d["round"] for d in read_dispatches()
-              if d["repo"] == repo and d["gate_id"] == args.gate and d["stage"] == args.stage}
+              if d["repo"] == repo and d["gate_id"] == args.gate and d["stage"] in same}
     rounds |= {str(args.round)}
     reached = max(args.round, len(rounds))
+    # duck-run's circuit breaker: the prose rule alone let owners be offered bare extra rounds, so
+    # the diagnosis is asked for before, and alongside, the owner's extension.
+    diagnosis = (args.diagnosis or "").strip()
+    diagnose = ("" if args.stage not in REVIEW_STAGES or reached < 3 or diagnosis else
+                f"round {reached} needs --diagnosis: the loop's cause and its route (frame, plan, "
+                "race or rally, decide), or why another round will shrink it")
     if reached > limit and not args.extended:
         return refuse(f"round {reached} is past the bound of {limit}; the owner's words go in "
-                      "--extended")
+                      "--extended" + (f"; {diagnose}" if diagnose else ""))
+    if diagnose:
+        return refuse(diagnose)
 
     try:
         prompt = Path(args.prompt).read_text(encoding="utf-8")
@@ -599,6 +611,8 @@ def run_seat(args) -> int:
         return refuse(f"{row_id} is already recorded; a rerun takes a new --id")
     if reached > limit:
         print(f"extended past the bound of {limit} rounds by the owner: {args.extended}")
+    if diagnosis:
+        print(f"loop diagnosis: {diagnosis}")
 
     started = time.monotonic()
     verdict, cause, moved = "-", "crashed", []
@@ -659,6 +673,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--diff-base", help="with --diff-out: the base SHA the worktree diffs from")
     parser.add_argument("--diff-out", help="after a verdict, the --workdir diff lands here")
     parser.add_argument("--extended", help="the owner's words extending the round bound")
+    parser.add_argument("--diagnosis", help="the loop diagnosis a third or later round needs")
     parser.add_argument("--id", help="row id; default: <gate>-r<round>-<stage>-<model>")
     args = parser.parse_args(argv)
     if args.round < 1:

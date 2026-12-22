@@ -8,11 +8,8 @@ description: Strip comments, docstrings, commit messages, and PR descriptions un
 Remove commentary that repeats the code or tells an obsolete story. Keep the facts a maintainer
 cannot recover from the code: constraints, external contracts, traps and calibration.
 
-Follow the user's language unless they ask otherwise. Keep commands, paths, identifiers,
-quoted errors and machine-readable verdicts unchanged; the duck asks for evidence in any language.
-By default, dry the current task's diff with staged changes. Sweep committed files or a tree only
-if named. Report-only means no edits. Local cleanup does not
-authorize commits or publication.
+By default, dry the current task's diff with staged changes. Sweep committed files or a tree only if
+named. Report-only means no edits. Local cleanup does not authorize commits or publication.
 
 ## Read before deleting
 
@@ -36,9 +33,8 @@ it where its reader needs it:
 - A still-relevant design decision or authorized deferral: in the existing project record. Link
   to it; do not copy it. Preserve unresolved owner decisions.
 
-Keep one authoritative, useful explanation of each rule; remove the repeats. A sentence must
-keep its meaning after you remove an internal ID. Do not add an abstraction only to make its comment
-unnecessary. First, establish the ambiguity.
+Keep one authoritative, useful explanation of each rule; remove the repeats. A sentence must keep
+its meaning after you remove an internal ID.
 
 Commit messages and PR prose carry intent, constraints and verification in the repository's
 required format, not the editing process or each changed line.
@@ -56,7 +52,5 @@ messages and behavior changes are code changes. Keep them out of a comment-only 
 make them outside authorized scope. If a necessary check cannot run, report the gap; never
 claim equivalence. An authorized code change may dry the prose it adds.
 
-Report material deletions, retained constraints and actual verification. A standalone cleanup
-needs no deletion quota or new receipt. Stop when the scoped prose meets the keep test and relevant
-checks pass. New comments must meet the same test. Remove intent notes written before the code once
-the code says it.
+Report material deletions, retained constraints and actual verification. New comments must meet the
+keep test. Remove intent notes written before the code once the code says it.

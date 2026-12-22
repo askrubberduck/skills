@@ -9,10 +9,7 @@ Review the specified work at its current stage. Test a design's assumptions with
 implementation. Judge completed work against observable results. The doer validates the candidate
 first; a reviewer does not replace the doer's attempts to break it.
 
-Follow the user's language unless they ask otherwise. Keep commands, paths, identifiers,
-quoted errors and machine-readable verdicts unchanged; the duck asks for evidence in any language.
-Before a step that requires the procedure of a skill, load that skill. Follow its named section
-within existing authority. A conditional or routing mention needs no load until it applies.
+Load a linked skill before you follow its named part, within existing authority.
 
 **One invocation, one pass.** Never edit the candidate, create its prerequisite evidence, repeat
 until reviewers approve, or land it. The caller owns repairs, owner decisions and the next
@@ -28,11 +25,10 @@ angles" request, or an answer to a received review, uses this in-session path. I
 path when they call it. A findings pass never satisfies a required gate.
 
 Resolve the target, base, constraints and prior dispositions as in preparation steps 1–2, and for a
-re-review step 5. Use distinct lenses, not a fixed reviewer count. Delegate only when useful and
-authorized. Inspect relevant risk surfaces such as behavior, failure recovery and maintainability. A
-participant from another family runs through [dispatch](references/dispatch.md) like a gate
-reviewer, with its ledger row (`--setup independent`). Its `--gate` id is the findings pass's own, such as `findings-<PR or branch>`, never
-a release gate's.
+re-review step 5. Use distinct lenses. A participant from another family runs through
+[dispatch](references/dispatch.md) like a gate reviewer. Where the dispatch script runs it, pass
+`--setup independent` and one `--gate` id for the whole findings pass, such as
+`findings-<PR or branch>`. Never reuse a release gate's id.
 
 Adjudicate findings against the current target with the criteria below. Answer why a value, guard or
 construction in the history exists with [`duck-why`](../duck-why/SKILL.md)'s decision trace, not a
@@ -72,20 +68,16 @@ fixed; list the rest, which stay open.
    defines the default loop contract: stable cause IDs, reopening, blocker versus proposal. If new
    evidence refutes the goal or criteria, return the contradiction; never rewrite acceptance
    criteria to pass or fail the candidate.
-3. Select the required participants and the effort bound with
-   [challenge selection](references/challenge.md). By default, an ordinary gate gets one verified
-   cross-family reviewer. A trust-touching gate gets two reviewers from different families, and
-   at least one of them is outside the doer's family. Record the selected set before
-   dispatch.
+3. Select the required participants and the effort bound with [challenge
+   selection](references/challenge.md). Record the selected set before dispatch.
 4. Check the caller's evidence under [`duck-proof`](../duck-proof/SKILL.md)'s durable-home rules. A
    release gate needs a proof receipt tied to the final candidate. Packet-sized or trust-touching
    work also needs the settled [`duck-plan`](../duck-plan/SKILL.md) record with its actual challenge
    and any required independent input. Trust-touching work needs
    [`duck-break`](../duck-break/SKILL.md) evidence for the changed surface. Include a rally receipt
    when one ran. If the task or policy required a rally that did not run, record the reason and its
-   effect on readiness; ordinary work needs no rally exemption. A shared work record with explicit
-   proof, plan and break sections equals separate receipts when all consumers can resolve it;
-   `proof-rN.md` and `break-rN.md` remain valid.
+   effect on readiness. A shared work record with explicit proof, plan and break sections equals
+   separate receipts.
 5. Spot-check cited commands or artifacts. File presence is not evidence, and a repair invalidates
    the relevant earlier checks. For a re-review:
    - name the previous reviewed revision and the current target;
@@ -97,26 +89,25 @@ fixed; list the rest, which stay open.
    If the previous target is unavailable or changed contracts invalidate wider evidence, name the
    gap and broaden the review. Missing material evidence bars gate approval; a standalone opinion
    may still report what it can establish.
-6. Never dispatch beyond the caller's recorded bound; the script refuses a round past it without the
-   owner's recorded extension. Never dispatch an unchanged candidate just for a friendlier verdict.
-   In both cases, return the unresolved status and evidence without approval. A third or later round
-   requires the caller's recorded loop diagnosis. Judge progress by unresolved causes, not wording
-   or finding counts. A local record needs no commit unless the repository requires one.
+6. Never dispatch beyond the caller's recorded bound without the owner's recorded extension. The
+   script refuses such a round; in duckdock you keep the count. Never dispatch an unchanged
+   candidate just for a friendlier verdict. In both cases, return the unresolved status and evidence
+   without approval. A third or later round requires the caller's recorded loop diagnosis, which the
+   script takes as `--diagnosis`. Judge progress by unresolved causes, not wording or finding
+   counts.
 
 Use [dispatch mechanics](references/dispatch.md) for identity, isolation, export authority and
 transport checks. Pass review material by absolute path with source access. The brief carries
 requirements and receipts as claims to attack, never a coverage map. Reviewers seek a credible
 counterexample and a simpler valid path, substantiate their findings, and accept a claim that
-survives. Neither owner preference nor a mandate to be negative is evidence.
+survives.
 
 ## Reviewer result contract
 
 Each reviewer must open with the line `VERDICT: APPROVE | REJECT | NOTE` and rank findings
 `BLOCKER | SHOULD | NOTE`. A reviewer's `APPROVE` claims no release-blocking defect; its `REJECT`
 claims at least one. Its `NOTE` is not `APPROVE-W-CONDITIONS` nor an outage. They are inputs to the
-superreview, not votes. A malformed result is *unranked* or *unsupported* as
-[dispatch mechanics](references/dispatch.md) defines them. Only *unsupported* leaves the gate short
-a reviewer; both leave their findings as claims to adjudicate.
+superreview, not votes. [Dispatch mechanics](references/dispatch.md) defines malformed results.
 
 ## Adjudicate the claims
 
@@ -125,19 +116,19 @@ Before adjudication, read relevant project constraints and `defect-classes.md`. 
 against the candidate; `defect-classes.md` supplies counterexamples, not a finding quota. An absent
 `defect-classes.md` does not block a narrow review; state the coverage limit.
 
-For each finding, inspect the current target and classify it as a substantiated `BLOCKER`, retained
-`SHOULD`, retained `NOTE`, or dismissed with a recorded reason, in the report.
+Inspect the current target for each finding. In the report, classify it as a substantiated
+`BLOCKER`, retained `SHOULD`, retained `NOTE`, or dismissed with a reason.
 
 **If the adjudicator built the candidate, say so in the report.** Then dismiss only on evidence a
-third party can re-check from the artifacts, and let a finding you cannot settle stand. Under the
-Broad setup, the other family first gives a disposition on each family's findings. Each disposition
-is one findings-list dispatch, smaller than a review, recorded with `stage = disposition`: a dispatch,
-never a capture. Where the dispositions agree, the doer synthesizes; where
-they disagree, the doer dismisses only on executed evidence. A finding still unsubstantiated after
-that is a `NOTE` naming the disagreement, not a `BLOCKER`.
+third party can re-check from the artifacts. Let a finding you cannot settle stand. Under the Broad
+setup, the other family first gives a disposition on each family's findings. Each disposition is one
+findings-list dispatch, smaller than a review, recorded with `stage = disposition`. Where the
+dispositions agree, the doer synthesizes; where they disagree, the doer dismisses only on executed
+evidence. A finding still unsubstantiated after that is a `NOTE` naming the disagreement, not a
+`BLOCKER`.
 
-- Judge a code change where it will run: a system that upgrades from an older state and can roll
-  back, not a fresh one or an invented deployment. A new way to fail is a change to that system.
+- Judge a code change where it will run. That is a system that upgrades from an older state and can
+  roll back, not a fresh or invented one. A new way to fail is a change to that system.
 - If a change adds a guard for a race that appeared after another guard's removal, flag the removal:
   the removed guard was load-bearing.
 - A changed contract is incomplete until all other parties move in the same change, or compatibility
@@ -151,20 +142,20 @@ that is a `NOTE` naming the disagreement, not a `BLOCKER`.
 - On a mostly-deletion diff, inspect the diff prefix and post-change file before you accept that a
   fact disappeared. Context lines and moved facts create false blockers.
 - Settle framework-behavior disagreements from the dependency source, not by vote. A disagreement
-  about what *should* be (design intent, a public boundary, a policy, a cost or schedule tradeoff)
-  goes to the owner through [`duck-decide`](../duck-decide/SKILL.md) at every risk level.
+  about what *should* be goes to the owner through [`duck-decide`](../duck-decide/SKILL.md) at every
+  risk level. Examples are design intent, a public boundary, a policy, and a cost or schedule
+  tradeoff.
 - If supplied history shows repeated findings from the same rule, ask whether that rule needs to
-  exist. Check the substantiated blockers of two consecutive rounds. If they target remediation
-  code, not the original candidate, **or fall in one `defect-classes.md` class whatever code they
-  land on**, say so in the report and name the class. Then recommend the caller's circuit breaker
-  ([`duck-run`](../duck-run/SKILL.md)'s loop diagnosis) instead of the next round.
-- Count concepts, not lines: a new branch, exception or second home for a fact, an abstraction
-  without a required contract or credible change path, or a unit with a second job.
-  [`duck-shape`](../duck-shape/SKILL.md) owns this lens at change time; this gate reports a miss to
-  the caller.
+  exist. Check the substantiated blockers of two consecutive rounds. Say so in the report if they
+  target remediation code, not the original candidate. Say so too **if they fall in one
+  `defect-classes.md` class, whatever code they land on**, and name the class. Then recommend the
+  caller's circuit breaker ([`duck-run`](../duck-run/SKILL.md)'s loop diagnosis) instead of the next
+  round.
+- Count concepts, not lines. Look for a new branch or exception, a second home for a fact, or a unit
+  with a second job. Look too for an abstraction without a required contract or credible change
+  path. [`duck-shape`](../duck-shape/SKILL.md) owns this lens at change time; here, report a miss.
 - A false comment about the code is a defect, ranked by what it misleads about. A demand for
   explanatory comments is not: if the code is unclear, the fix is the code.
-  [`duck-dry`](../duck-dry/SKILL.md) sets what the surviving comments carry.
 - Judge the change, not the paperwork. A receipt or commit-message defect is a `NOTE` unless it
   makes the underlying artifact claim unverifiable.
 
@@ -180,10 +171,9 @@ Return exactly one superreview result:
   criteria and evidence do not support one. `NOTE` neither authorizes nor rejects the candidate.
 
 Only a substantiated `BLOCKER` justifies `REJECT`; `SHOULD` and finding-level `NOTE` items do not.
-Reviewer unanimity is neither required nor
-sufficient. You may dismiss a false `REJECT` with evidence. An `APPROVE` cannot erase a defect the
-superreview substantiates. A release workflow may land only `APPROVE`; a superreview `NOTE` is a
-non-decision, not a hidden pass or failure.
+Reviewer unanimity is neither required nor sufficient. You may dismiss a false `REJECT` with
+evidence. An `APPROVE` cannot erase a defect the superreview substantiates. A release workflow may
+land only `APPROVE`.
 
 Report:
 
@@ -192,9 +182,9 @@ Report:
 - every finding's adjudicated classification and evidence;
 - any outage or downgrade.
 
-The dispatch script finalizes each participant's row in `dispatches.tsv`.
+For a duckdock seat, the report also carries the fields that dispatch mechanics list.
 
-**Write that report where the landing gate can read it**: the same durable records home as the
-receipts, never only the caller's context or `$SP`, and never a commit on the candidate branch.
+**Write that report where the landing gate can read it**: the durable records home of the receipts.
+Never keep it only in the caller's context or `$SP`, and never commit it on the candidate branch.
 
 Then stop.

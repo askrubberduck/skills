@@ -5,14 +5,10 @@ description: Carve a grand vision into independent workstreams that ship without
 
 # Duck Campaign
 
-Turn the requested outcomes into manageable workstreams, and carry each to its authorized
-endpoint. Split work when separate execution, ownership or release helps. Two separately shippable
-small changes are not by themselves two packets.
+Turn the requested outcomes into manageable workstreams, and carry each to its authorized endpoint.
+Split work when separate execution, ownership or release helps.
 
-Follow the user's language unless they ask otherwise. Keep commands, paths, identifiers,
-quoted errors and machine-readable verdicts unchanged; the duck asks for evidence in any language.
-Before a step that requires the procedure of a skill, load that skill. Follow its named section
-within existing authority. A conditional or routing mention needs no load until it applies.
+Load a linked skill before you follow its named part, within existing authority.
 
 Carry existing authority through the campaign. Local work ends with verified local changes.
 Commits, PRs, pushes and merges require their own authorization. A planning-only request ends with
@@ -21,13 +17,11 @@ the plan. Keep unresolved decisions attached to their dependent work.
 ## Establish the work that is needed
 
 Use [`duck-scan`](../duck-scan/SKILL.md) to locate current work, and read relevant product
-constraints and source. Reuse existing records and decisions. Delegate bounded read-only
-investigation only when it helps.
+constraints and source. Reuse existing records and decisions.
 
-Apply [`duck-cut`](../duck-cut/SKILL.md)'s existence check to the proposed work items: what
-required outcome is missing, what satisfies it, and which findings share a cause? Remove
-speculative or superseded work. Recheck a work item that grows. Do not quietly expand the owner's
-goal.
+Apply [`duck-cut`](../duck-cut/SKILL.md)'s existence check to the proposed work items: what required
+outcome is missing, what satisfies it, and which findings share a cause? Remove speculative or
+superseded work. Recheck a work item that grows. Do not quietly expand the owner's goal.
 
 Before dependent plans, use [`duck-frame`](../duck-frame/SKILL.md) to settle shared contracts and
 consequential unknowns. Reuse valid design decisions instead of a fresh frame per packet. Keep the
@@ -49,17 +43,16 @@ plan per checklist item.
 
 Plan substantial or uncertain packets with [`duck-plan`](../duck-plan/SKILL.md). A small settled
 unit can keep its steps and checks in the campaign record, as [`duck-run`](../duck-run/SKILL.md)
-permits. Preserve repository-required independent input, and record actual
-participation. Solo work is not an independent challenge.
+permits. Preserve repository-required independent input and record actual participation. Solo work
+is not an independent challenge.
 
 ## Execute and keep the roster current
 
 Use [`duck-run`](../duck-run/SKILL.md) for execution and verification. Pass it the outcome, valid
 shared decisions and remaining authority. Parallelize only independent work that benefits from it.
-Isolate concurrent writers or destructive checks as that skill requires. Apply
-[`duck-diet`](../duck-diet/SKILL.md) to keep dispatch overhead proportionate. Send every packet
-review through [`duck-review`](../duck-review/SKILL.md), never a reviewer CLI run by hand. Its
-ledger, round bound, loop diagnosis and outage parking exist only there.
+Apply [`duck-diet`](../duck-diet/SKILL.md) to keep dispatch overhead proportionate. Send every
+packet review through [`duck-review`](../duck-review/SKILL.md), never a reviewer CLI run by hand.
+Its ledger, round bound, loop diagnosis and outage parking exist only there.
 
 Maintain one roster in the durable work record: packet, state, dependencies, evidence and next
 action, plus branch or worktree if used. Finish a ready unit and continue to the next without
@@ -82,12 +75,5 @@ Contrary execution evidence, or an owner correction of a result, reopens the aff
 design before dependent work continues. Stop when the authorized work is complete or all remaining
 work is blocked, and state which. A "complete" on a broad request lists what it left out and why.
 
-At a context boundary, preserve the roster, candidate identities and valid evidence. A scheduled
-continuation needs a supported authorized mechanism and a confirmed booking; a written next step is
-not one. Use [`duck-sweep`](../duck-sweep/SKILL.md) for authorized cleanup:
-
-- Inventory untracked and ignored files before removal.
-- Preserve unknown files.
-- Verify kept work at its durable home.
-
-Do not delete work only to empty the roster.
+At a context boundary, preserve the roster and follow [`duck-diet`](../duck-diet/SKILL.md)'s first
+runtime rule. Use [`duck-sweep`](../duck-sweep/SKILL.md) for authorized cleanup.

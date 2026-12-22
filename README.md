@@ -186,7 +186,8 @@ just because the code reached it.
 **The duck asks before it acts outside your checkout.** Commits, pushes, pull requests, merges,
 posted review comments and resolved threads each need your go-ahead; a passed review does not
 grant one. So does sending your code to another model vendor, deleting work that exists nowhere
-else, and waiving any rule a gate enforces. Local edits you asked for need no second permission.
+else, and waiving any rule a gate enforces. Approving a plan is a go-ahead for the actions on its
+`Delivery:` line, and only those. Local edits you asked for need no second permission.
 The duck's own config asks too: `duck-learn` proposes each new model; you edit
 `~/.askrubberduck/config.toml`.
 
@@ -202,7 +203,7 @@ Each word below has one meaning in every skill.
 | caller | The skill or workflow that started the current one. It owns the repairs and the next step. |
 | worker | A subagent that does part of the work for the doer. |
 | participant | A model from outside the doer's family in a challenge: a reviewer in a review, a rival in a race. |
-| seat | One run of a participant through `dispatch.py`. Each seat gets one ledger row. |
+| seat | One run of a participant: through `dispatch.py`, with one ledger row, or as a duckdock subchat. |
 | candidate | The exact version under judgment: a commit, a checkout, or a document revision. |
 | target | What a review covers: the candidate and the range from its base or the last release tag. |
 | records home | Where the project keeps receipts. `duck-proof` finds it in your instructions first, then in the repo's convention. |
@@ -216,7 +217,8 @@ Each word below has one meaning in every skill.
 1. **Frame**, `duck-frame`. What outcome dies if this never ships? What already solves it?
    Use `duck-shape` while choosing the boundaries, before a bad seam becomes a plan.
 2. **Plan**, `duck-plan`. Shape the path before dividing the work. Name the assumptions and the
-   checks that could kill them. Run one before building on the guess.
+   checks that could kill them. Run one before building on the guess. The plan ends with a
+   `Delivery:` line. Approve the plan, and you approve what that line names.
 3. **Execute.** Make the meaningful check fail, make it pass, then apply `duck-shape` and
    `duck-dry` inside that unit. “We'll simplify it later” has had enough chances.
 4. **Prove**, `duck-proof`. Attack the goal, the behavior and the finished shape. Use a cross-family
@@ -269,7 +271,8 @@ Your answer is needed only where a decision is really yours.
 ## How the duck shapes code
 
 `duck-shape` removes what makes code hard to change without losing what it must do. Smaller is
-not the goal. Easier to change is.
+not the goal. Easier to change is. By default it cuts. Name another goal, such as reliability or a change you
+plan, and it may add code, with a reason for each addition.
 
 1. **Pin what must survive.** Outcomes, errors, recovery, public contracts. Run the existing checks
    before touching anything. A material contract with no check gets one that pins what the code
@@ -329,7 +332,8 @@ Proof and break can share a page. A pile of receipts is not a pile of proof.
 ### Where the duck keeps score
 
 Who caught the bug last time? The duck writes it down. Every dispatch — a reviewer, a rival, a
-critic — leaves one row in `~/.askrubberduck/dispatches.tsv`. Your repository gets nothing. The rows stay on your machine, and
+critic — leaves one row in `~/.askrubberduck/dispatches.tsv`. In a [duckdock](https://duckdock.dev) chat they run as
+subchats you can watch, and the review reports and receipts keep the score instead. Your repository gets nothing. The rows stay on your machine, and
 `~/.askrubberduck/config.toml` holds the pins and the ceilings. No file there? The bounds below are the defaults, and the duck works as before. The models and effort
 levels are an example; the reviewer list is empty until you name one.
 
@@ -388,6 +392,11 @@ are disabled, while admin-managed settings still apply. It cannot serve as a wri
 runs commands inside its own sandbox, which has no network and refuses writes to the material and
 the seat's home. Adding a transport grants no vendor dispatch authority. The duck has no server and
 sends no telemetry.
+
+In a duckdock chat, duckdock starts the participant's agent instead, with that agent's normal setup.
+Your rules and skills can then reach that vendor too. duckdock's settings decide which agents may run and
+whether they may write.
+
 `duck-learn` reads your Claude Code and Codex session transcripts on disk to count what you asked
 for. Anything else the agent reads enters your host model's context and goes only where your host
 already sends it.

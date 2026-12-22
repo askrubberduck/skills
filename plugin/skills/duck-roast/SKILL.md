@@ -9,10 +9,7 @@ Find consequential defects and unnecessary mechanisms across the whole relevant 
 names what fails, or what can disappear without loss of a required outcome. If the claims survive
 inspection, no finding is a valid result.
 
-Follow the user's language unless they ask otherwise. Keep commands, paths, identifiers,
-quoted errors and machine-readable verdicts unchanged; the duck asks for evidence in any language.
-Before a step that requires the procedure of a skill, load that skill. Follow its named section
-within existing authority. A conditional or routing mention needs no load until it applies.
+Load a linked skill before you follow its named part, within existing authority.
 
 The roast reports findings and proposed dispositions; it does not edit the candidate. One change
 belongs to [`duck-review`](../duck-review/SKILL.md), a backlog sweep to
@@ -36,28 +33,27 @@ Choose relevant questions:
 - Does an evidenced upcoming change show misplaced ownership or coupling?
 
 Trace callers and consequences before you call a pattern defective. Co-changing files, dense
-comments and old code are leads, not proof. Repeated instances can share one fix; repetition
-alone does not make it an owner decision.
+comments and old code are leads, not proof.
 
 ## Substantiate and bound the pass
 
 Choose method, participants and effort bound with [`duck-review`](../duck-review/SKILL.md)'s
 [challenge selection](../duck-review/references/challenge.md). Label a focused self-critique as
 such. For external participants, use its [dispatch mechanics](../duck-review/references/dispatch.md)
-with the required authorization and identity checks; their ledger rows carry `stage = roast`. Give
-independent critics the same constraints and complementary questions, not each other's
-conclusions.
+with the required authorization and identity checks; the rows of script seats
+carry `stage = roast`. Give independent critics the same constraints and complementary
+questions, not each other's conclusions.
 
 Name each finding's violated contract or concrete cost and cite its source. When feasible,
 execute a counterexample. Separate demonstrated defects, supported maintenance findings and untested
 suspicions. Propose the fix at the level the evidence refutes, deletion or reuse when that
 suffices. Do not rank by lines removed, file age or reviewer confidence.
 
-Group findings by cause. Keep substantiated ones, resolve previously disputed claims
-explicitly, and drop discarded hunches. The pass ceiling is `[bounds].roast_passes` (default 2),
-which `dispatch.py` enforces on dispatched passes, unless the user supplies another. Another pass
-needs an unresolved question and new evidence or a materially different approach. Never repeat
-until the finding list is empty or every critic agrees.
+Group findings by cause and drop discarded hunches. On a later pass, say how each disputed finding
+was settled. The pass ceiling is `[bounds].roast_passes` (default 2), which `dispatch.py` enforces
+outside duckdock, unless the user supplies another. Another pass needs an unresolved question and
+new evidence or a materially different approach. Never repeat until the finding list is empty or
+every critic agrees.
 
 ## Return the useful result
 
@@ -70,7 +66,4 @@ requested, required by policy or needed for handoff, under
 [`duck-proof`](../duck-proof/SKILL.md)'s durable-home rules. A finding alone creates no packet or
 backlog entry.
 
-Return to the caller for authorized repairs. Small fixes need relevant checks; substantial
-work can need [`duck-plan`](../duck-plan/SKILL.md); release follows the
-[`duck-review`](../duck-review/SKILL.md) gate. The roast grants no repair authority and no release
-approval.
+The roast grants no repair authority and no release approval.

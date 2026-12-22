@@ -9,17 +9,13 @@ Try to falsify the claim, including the owner's preferred goal or mechanism. Agr
 aggressive review and a green suite do not replace a discriminating test. A supported claim may
 survive unchanged. Do not manufacture defects to look skeptical.
 
-Follow the user's language unless they ask otherwise. Keep commands, paths, identifiers,
-quoted errors and machine-readable verdicts unchanged; the duck asks for evidence in any language.
-Before a step that requires the procedure of a skill, load that skill. Follow its named section
-within existing authority. A conditional or routing mention needs no load until it applies.
+Load a linked skill before you follow its named part, within existing authority.
 
 ## Scope and authority
 
 Identify the object: goal, design, plan, implementation or completed shape. State the outcome,
-constraints and claim under test. Separate the desired benefit from the proposed mechanism.
-Challenge unsupported premises. Never silently replace the owner's values or goal. New evidence can
-reopen a settled premise.
+constraints and claim under test. Separate the desired benefit from the proposed mechanism. Never
+silently replace the owner's goal.
 
 Analysis-only or report-only work permits no candidate edits. A request to prove work
 authorizes local checks. Apply repairs only when execution or fixes are authorized. Then repair
@@ -28,10 +24,9 @@ each as applied, skipped with its reason, or parked. Commit, PR, push, merge, ex
 messages need their own existing authority. This skill grants none.
 
 For code, record base and candidate. Read the full relevant diff, including staged, uncommitted and
-relevant untracked content. Carry it into a test copy the way
-[`duck-split`](../duck-split/SKILL.md) captures a dirty tree: a ref, not a stash. Read callers and
-the complete affected path, not only changed lines. A goal or plan needs no invented candidate SHA
-or diff.
+relevant untracked content. Carry it into a test copy the way [`duck-split`](../duck-split/SKILL.md)
+captures a dirty tree: a ref, not a stash. Read callers and the complete affected path, not only
+changed lines.
 
 ## 1. Find what would disprove it
 
@@ -53,8 +48,7 @@ state the gap when it limits coverage.
 - **Shape:** Identify a mechanism that can disappear, or an ownership boundary that makes the next
   realistic change hard. Compare alternatives against the same required behavior.
 
-A broad design decision belongs in [`duck-frame`](../duck-frame/SKILL.md). A narrow necessity claim
-needs no planning pipeline. Choose challenges by consequence and uncertainty, not quota.
+A broad design decision belongs in [`duck-frame`](../duck-frame/SKILL.md).
 
 ## 2. Execute the challenge
 
@@ -66,26 +60,29 @@ necessary checks itself. A caller's output is reusable only for the same candida
 environment. For a proposal, test uncertain premises with a small experiment when possible. It does
 not prove an unbuilt implementation correct.
 
+An approved mock, screenshot or design is an acceptance contract. Render the result at the mock's
+size and in the state it shows. Open both images and compare them element by element: presence,
+order, text, size, spacing and colour. List each difference as a defect or as a change the owner
+approved. A code read or a green test does not replace the two images. If you cannot render the
+result, the match is UNPROVEN.
+
 Challenge the oracle as well as the code. Where useful, show that a negative control or targeted
 mutation fails for the intended reason. A surviving mutation can be equivalent, outside the
 contract, or a sign of unnecessary code. Investigate it before you call the tests weak. Adjudicate
 different permitted outputs against the contract, including order and tolerance, never by vote.
 
-[`duck-break`](../duck-break/SKILL.md) owns destructive attack isolation and recovery mechanics.
-Use them for selected attacks. Invoke a full break on request, or when risk or policy requires
-one. Drive relevant input classes and positions. State bounds and omissions. Claim no exhaustive
-coverage of an unbounded surface. Instruction changes take the agent trials `duck-break`
-requires.
+[`duck-break`](../duck-break/SKILL.md) owns destructive attack isolation and recovery mechanics. Use
+them for selected attacks. Invoke a full break on request, or when risk or policy requires one.
+State bounds and omissions. Instruction changes take the agent trials `duck-break` requires.
 
-Prefer the check that reports a break soonest after the edit. If a needed check cannot run, record
-what is missing and mark the claim UNPROVEN. A plausible code read, another model's confidence and
-a receipt file cannot replace the observation.
+If a needed check cannot run, record what is missing and mark the claim UNPROVEN. A plausible code
+read, another model's confidence and a receipt file cannot replace the observation.
 
 ## 3. Repair at the level the evidence refutes
 
 A failure can refute a line, a shared contract, the mechanism or the goal. Say which before you
-repair. Ask whether deletion of the unnecessary thing would end the defect. Classify which
-sibling callers can reach the cause. Shared code does not mean every caller is broken.
+repair. Ask whether deletion of the unnecessary thing would end the defect. Classify which sibling
+callers can reach the cause.
 
 On a REJECT or an owner correction, first name the decision under the work: the goal, a frame or
 plan decision, or the mechanism. Ask whether it still holds against the new evidence. Patch only if
@@ -94,16 +91,14 @@ it holds. Otherwise, reopen it where it was made ([`duck-frame`](../duck-frame/S
 The repair record names the decision and its verdict: holds or reopened.
 
 If repairs are authorized, fix the cause at the decision that produced it. Before you declare
-completion, rerun every affected check and the relevant project gates on the edited candidate.
-Broaden for affected seams or unresolved risks, not ceremony. A failed repair sends the claim back
-through the challenge, at most twice per claim. At that bound, the claim stays UNPROVEN with the
-failed repairs named.
+completion, rerun every affected check and the relevant project gates on the edited candidate. A
+failed repair sends the claim back through the challenge, at most twice per claim. At that bound,
+the claim stays UNPROVEN with the failed repairs named.
 
 If the same defect class recurs, extend an executable check over its reachable surface. Use
 instances as cases. After two independent occurrences, record the class in `defect-classes.md`.
-Create the file for the first class.
-[`duck-review`](../duck-review/SKILL.md) names that class when it recommends the caller's circuit
-breaker. Repeated one-off patches and ever longer checklists do not close the class.
+Create the file for the first class. [`duck-review`](../duck-review/SKILL.md) names that class when
+it recommends the caller's circuit breaker.
 
 ## 4. Prove the completed shape
 
@@ -126,13 +121,10 @@ Stop when one of these is true:
 - A central claim is refuted.
 - Required evidence is unavailable.
 
-Another pass needs a named unresolved question and a new discriminating observation. Agreement with
-the owner is not evidence. Opposition without evidence is not a finding.
+Another pass needs a named unresolved question and a new discriminating observation.
 
 This skill is self-verification, not the independent release approval that
-[`duck-review`](../duck-review/SKILL.md) owns. For more independent challenge, use its
-challenge-selection reference. State any missing independence. Do not upgrade a self-check into a
-gate.
+[`duck-review`](../duck-review/SKILL.md) owns. Do not upgrade a self-check into a gate.
 
 ## Evidence and handoff (durable-home rules)
 
@@ -162,7 +154,4 @@ outcomes, `defect-classes.md` and `merge-pin-<host>.md`. Dispatch measurements l
 
 Use `proof-rN.md` when the consumer expects it. Otherwise, give the exact section of a shared work
 record. Evidence and referenced artifacts must survive the handoff. Raw logs and CLI stdout stay in
-scratch, never in a commit. Do not advance a candidate or its base only to save a receipt. Local
-work needs no commit to record a pass. [`duck-run`](../duck-run/SKILL.md) and
-[`duck-land`](../duck-land/SKILL.md) handle authorized release transitions and exact candidate
-checks.
+scratch, never in a commit. Do not advance a candidate or its base only to save a receipt.
