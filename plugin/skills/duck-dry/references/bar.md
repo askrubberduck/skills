@@ -41,11 +41,11 @@ Tools parse these comments:
    for or praises itself, or is commented-out code. Also delete history notes
    ("changed from", "previously", "new:", "as requested in review", in whatever language the
    codebase uses).
-2. **Fix the code**: a name, signature or boundary is unclear. Identify the concrete ambiguity
-   and repair it within authorized scope. Try a clearer name or simpler control flow before you
-   extract a helper. If a docstring holds a list or explains callers or flags, inspect the
-   function's responsibilities; do not split it for that alone. Keep
-   a necessary contract's explanation. Do not create machinery only to delete its comment.
+2. **Fix the code**: a name, signature or boundary is unclear. Identify the concrete ambiguity and
+   repair it within authorized scope. Try a clearer name or simpler control flow before you extract
+   a helper. If a docstring or comment holds a list, or explains callers or flags, inspect the
+   function's responsibilities. Do not split it for that alone. Keep a necessary contract's
+   explanation. Do not create machinery only to delete its comment.
 3. **Keep and tighten**: it passes the keep test. Cut it to the fact. Put it where the reader meets
    the surprise, not at the top of the file.
 

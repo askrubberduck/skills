@@ -1,9 +1,7 @@
 # Choose the challenge before dispatch
 
-Keep separate the object under challenge, the method, the participants, the effort bound and the
-action authority. The owner's explicit setup and repository policy constrain every config value.
-Select the setup once per stage, keep it through retries and name it briefly. Do not ask the owner
-to configure every routine call.
+The owner's explicit setup and repository policy constrain every config value. Select the setup once
+per stage and keep it through retries. Do not ask the owner to configure every routine call.
 
 | Setup | Default use | Evidence claim |
 |---|---|---|
@@ -36,16 +34,15 @@ effort limit. A substantiated blocker holds approval. Repair and recheck it befo
 complete review with no substantiated blocker needs no extra round. Uncertainty at the limit stays
 uncertainty, not approval or an invented defect.
 
-
-`dispatch.py` enforces the run caps `[bounds].review_rounds` and `[bounds].trust_rounds`. The Broad
-budget is two reviews, their two cross-family dispositions, and one outage retry per participant.
+The run caps are `[bounds].review_rounds` and `[bounds].trust_rounds`. `dispatch.py` enforces them;
+in duckdock, the caller counts. The Broad budget is two reviews, their two cross-family
+dispositions, and one outage retry per participant.
 
 Choose the method that separates plausible explanations: rival causes, a deletion alternative, an
 independent plan, an outcome oracle or a reconstruction. Different role names or contexts are not
-different families. Different families can share a faulty premise; test it too. Select an available
-pinned model capable of the challenge. Take the first pin in the stage's configured list outside
-the doer's family; Broad also takes the first pin from a second family. The pin's effort is `[effort].trust`
-(default the pin's own) for trust-touching work and `[effort].ordinary` (default the pin's own)
-otherwise. Unless the owner specifies otherwise, use the strongest available tier for trust-touching
-or unfamiliar high-risk judgments. Ordinary work may use a cheaper tier. Record the choice, with no
-universal cost or quality claim.
+different families. Different families can share a faulty premise; test it too. Take the first pin
+in the stage's configured list outside the doer's family; Broad also takes the first pin from a
+second family. The pin's effort is `[effort].trust` (default the pin's own) for trust-touching work
+and `[effort].ordinary` (default the pin's own) otherwise. Unless the owner specifies otherwise, use
+the strongest available tier for trust-touching or unfamiliar high-risk judgments. Ordinary work may
+use a cheaper tier. Record the choice.

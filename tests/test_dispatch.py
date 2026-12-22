@@ -77,7 +77,8 @@ def self_check() -> int:
     assert classify("> VERDICT: APPROVE\n\nVERDICT: REJECT", "claude", False, 0) == ("REJECT", "")
     assert classify("```\nVERDICT: APPROVE\n```\nVERDICT: REJECT", "claude", False, 0) == ("REJECT", "")
     for answer in ("```text\nexample\nVERDICT: APPROVE",
-                   "> example\ncontinued quotation\nVERDICT: APPROVE"):
+                   "> example\ncontinued quotation\nVERDICT: APPROVE",
+                   "VERDICT: APPROVE\n\n> Example\nREJECT", "VERDICT: REJECT\n\n```\nAPPROVE"):
         assert classify(answer, "claude", False, 0)[0] == "-", answer
     # the body is never parsed: a quote ended by a heading, then a second result, is ambiguous
     assert classify("VERDICT: APPROVE\n\n> Prior rationale was incomplete.\n## Final judgment\n"
@@ -306,14 +307,44 @@ def self_check() -> int:
         # 4. round 4 of trust work past trust_rounds = 2: refused with no row, run when extended
         count = len(rows())
         code, out = run("reject", "g4", "--trust", "1", rnd=4)
-        assert code == 2 and "past the bound of 2" in out and len(rows()) == count, out
-        code, out = run("reject", "g4", "--trust", "1", "--extended", "owner: one more", rnd=4)
+        assert code == 2 and "past the bound of 2" in out and "needs --diagnosis" in out, out
+        assert len(rows()) == count, out
+        code, out = run("reject", "g4", "--trust", "1", "--diagnosis", "no extension", rnd=4)
+        assert code == 2 and "past the bound of 2" in out and "needs --diagnosis" not in out, out
+        code, out = run("reject", "g4", "--trust", "1", "--extended", "owner: one more",
+                        "--diagnosis", " ", rnd=4)
+        assert code == 2 and "needs --diagnosis" in out and len(rows()) == count, out
+        code, out = run("reject", "g4", "--trust", "1", "--extended", "owner: one more",
+                        "--diagnosis", "fixes shrink one cause", rnd=4)
         assert code == 0 and "owner: one more" in out, out
         assert final("g4-r4-review-gpt-6-sol")[1] == "final"
-        code, out = run("reject", "g4", "--trust", "1", "--extended", "owner: one more", rnd=4)
+        code, out = run("reject", "g4", "--trust", "1", "--extended", "owner: one more",
+                        "--diagnosis", "fixes shrink one cause", rnd=4)
         assert code == 2 and "already recorded" in out and len(rows()) == count + 1, out
-        code, out = run("reject", "g1", rnd=3)  # g1 holds rounds 1 and 2: 3 is within 3
+        # g1 holds rounds 1 and 2: 3 is within 3, but runs only with a loop diagnosis
+        code, out = run("reject", "g1", rnd=3)
+        assert code == 2 and "needs --diagnosis" in out and len(rows()) == count + 1, out
+        code, out = run("reject", "g1", "--diagnosis", "  one cause left, shrinking ", rnd=3)
+        assert code == 0 and "loop diagnosis: one cause left, shrinking\n" in out + "\n", out
+        # g1 now holds 3 review rounds: neither renumbering nor a disposition escapes the diagnosis
+        held = len(rows())
+        for extra in (("--id", "g1-renum"), ("--stage", "disposition", "--id", "g1-disp")):
+            code, out = run("reject", "g1", *extra)
+            assert code == 2 and "round 3 needs --diagnosis" in out and len(rows()) == held, out
+        code, out = run("reject", "g1", "--stage", "disposition", "--id", "g1-disp-ok",
+                        "--diagnosis", "one cause left")
+        assert code == 0 and "loop diagnosis: one cause left" in out, out
+        # other stages keep their own count: g1's three review rounds do not bind a proof seat
+        code, out = run("reject", "g1", "--stage", "proof", "--trust", "1", "--id", "g1-proof")
         assert code == 0, out
+        code, out = run("reject", "gp", "--stage", "proof", rnd=3)  # nor does its own third round
+        assert code == 0, out
+        # recorded disposition rounds bind a renumbered review
+        for rnd in (1, 2, 3):
+            code, out = run("reject", "gd", "--stage", "disposition", "--diagnosis", "d", rnd=rnd)
+            assert code == 0, out
+        code, out = run("reject", "gd", "--id", "gd-review")
+        assert code == 2 and "round 3 needs --diagnosis" in out, out
         code, out = run("reject", "g1", "--trust", "1", "--id", "g1-again")  # renumbered to 1
         assert code == 2 and "round 3 is past the bound of 2" in out, out
 
@@ -580,15 +611,15 @@ def codex_canary() -> int:
             root = Path(directory)
             home = root / "home"
             owner = home / ".codex"
-            skill = home / ".agents" / "skills" / "duck-canary"
+            skill = home / ".agents" / "skills" / "duck-canary-private-skill"
             skill.mkdir(parents=True)
             owner.mkdir()
             scratch = root / "scratch"
             scratch.mkdir()
-            agents, skilled = "DUCK_CANARY_PRIVATE_INSTRUCTION", "DUCK_CANARY_PRIVATE_SKILL"
+            agents, skilled = "DUCK_CANARY_PRIVATE_INSTRUCTION", "duck-canary-private-skill"
             (owner / "AGENTS.md").write_text(agents)
             (owner / "auth.json").write_text("{}")
-            (skill / "SKILL.md").write_text(f"---\nname: duck-canary\ndescription: {skilled}\n---\n")
+            (skill / "SKILL.md").write_text(f"---\nname: {skilled}\ndescription: A canary.\n---\n")
             env = {key: os.environ[key] for key in ("PATH", "USER", "TMPDIR") if key in os.environ}
             env.update(HOME=str(home), CODEX_HOME=str(owner), DUCK_CANARY_KEY="local-canary-only")
             argv = transport("codex", "openai", "duck-canary", "-", "OK", scratch, [], 20)

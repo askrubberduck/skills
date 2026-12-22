@@ -8,16 +8,15 @@ description: Merge approved work, run a described release process when asked, re
 This is the ship step: after the gate passes, merge, record and clean up. A merge without a
 recorded outcome is work the repo forgot; a record without a verified merge is fiction.
 
-Follow the user's language unless they ask otherwise. Keep commands, paths, identifiers,
-quoted errors and machine-readable verdicts unchanged; the duck asks for evidence in any language.
-Before a step that requires the procedure of a skill, load that skill. Follow its named section
-within existing authority. A conditional or routing mention needs no load until it applies.
+Load a linked skill before you follow its named part, within existing authority.
 
-A passed gate establishes readiness, not permission to merge. Use the endpoint the owner
-authorized: a request only to push or prepare a PR does not authorize a merge or branch deletion.
+A passed gate establishes readiness, not permission to merge. Use the endpoint the owner authorized:
+a request only to push or prepare a PR does not authorize a merge or branch deletion. The owner's
+approval of a plan whose `Delivery:` line names the merge authorizes it, while goal, scope and
+design stay as approved.
 
-Merged-but-unrecorded work enters at the read-back: verify what is on the default branch, record
-it, name any evidence that can no longer be recovered, and merge nothing.
+Merged-but-unrecorded work enters at the read-back. Verify what is on the default branch and record
+it. Name any evidence that can no longer be recovered. Merge nothing.
 
 ## Preconditions (fail closed — any miss stops the landing)
 
@@ -28,21 +27,27 @@ it, name any evidence that can no longer be recovered, and merge nothing.
   states.
 - **The branch head and PR head, where present, equal the candidate SHA** the authorization
   covers. Follow repository commit conventions; a pre-squash is not required. A commit rewrite
-  before the merge changes that SHA and requires renewed verification and authorization. The
-  remote default branch is not part of this check; step 2 verifies where it ended up.
+  before the merge changes that SHA and requires renewed verification and authorization, except the
+  clean integration below. The remote default branch is not part of this check; step 2 verifies
+  where it ended up.
 - Verify the base again: `git fetch`, then compare origin/<base> to what the branch started from.
-  **If the base advanced, integration produces a new head nobody authorized.** Integrate it, rerun
-  the repo's checks, and **re-authorize the resulting SHA** the same way as this landing
-  ([`duck-review`](../duck-review/SKILL.md)'s release-gate path, or the owner's renewed written
-  waiver).
-- CI is green on the exact head you merge.
+  If the base advanced, integrate it as the repository's rules say:
+  - **Clean: git reported no conflict and you edited nothing.** The authorization carries over to
+    the new head. It needs only green CI, or the repo's checks where no CI runs. Run no second gate
+    unless the repository's rules require one. Record both SHAs. The new head is the candidate from
+    here on. A release also needs the range rule in [Release](#release).
+  - **You resolved a conflict or changed a line, also to make CI green.** Nobody reviewed that
+    content. Rerun the repo's checks and **re-authorize the resulting SHA** the same way as this
+    landing ([`duck-review`](../duck-review/SKILL.md)'s release-gate path, or the owner's renewed
+    written waiver).
+- CI, where it runs, is green on the exact head you merge.
 - **Commit messages and the PR description meet [`duck-dry`](../duck-dry/SKILL.md)'s prose bar**
   before the merge; a squash promotes the description into the commit body.
-- **For a repository's first push to a public remote, or the push that makes it public, scan the
-  bytes the push will transfer, never the working repository's view of them**, per
-  [the public-push scan](references/public-push.md).
-- **A precondition the owner directs you to waive must be waived in writing before the landing.**
-  Record the precondition and the owner's decision where the repo keeps decisions, if it does.
+- **Before a repository's first public push, or the push that makes it public, run [the public-push
+  scan](references/public-push.md).** Scan the bytes the push will transfer, never the working
+  repository's view of them.
+- **If the owner directs you to waive a precondition, get the waiver in writing before the
+  landing.** If the repo keeps decisions, record the precondition and the owner's decision there.
   Step 3's outcome record **names what was waived**. Only the owner waives, and only a named
   precondition; a waiver is never a blanket exemption.
 - **A registry entry is not an authorization unless it says who authorized it**
@@ -60,26 +65,26 @@ it, name any evidence that can no longer be recovered, and merge nothing.
      owner decision, never a route around them** ([`duck-decide`](../duck-decide/SKILL.md)).
    - **Shape.** Use the permitted merge method and commit format. Do not rewrite a reviewed
      candidate to match inferred history.
-   - **Pin the base.** Merge, or push directly where policy permits, **pinning the base at merge
-     time** with a mechanism proven to refuse a moved base, per
-     [pinning the base](references/pin-the-base.md).
-2. **Confirm the merge landed.** Read back that the new SHA is on the default branch and **its
-   tree matches the candidate tree**. Read the push's full output, not its exit status: an
-   objection the remote prints inside a green push ("Changes must be made through a pull request")
-   is a finding. On a mismatch, the landed commit goes through the gate before you record it. This
-   step runs **after** the branch has moved, so it cannot hold a deployment a push triggers.
+   - **Pin the base.** Merge, or push directly where policy permits. **Pin the base at merge time**
+     with a mechanism proven to refuse a moved base, per [pinning the
+     base](references/pin-the-base.md).
+2. **Confirm the merge landed.** Read back that the new SHA is on the default branch and **its tree
+   matches the candidate tree**. Read the push's full output, not its exit status. A remote can
+   print an objection inside a green push, such as "Changes must be made through a pull request".
+   That is a finding. On a mismatch, the landed commit goes through the gate before you record it.
+   This step runs **after** the branch has moved, so it cannot hold a deployment a push triggers.
 3. Record one outcome per landing where the repo keeps truth (shipped log, status doc, delivery
    board): PR number, candidate SHA, landed SHA, what changed. If that record lives in the repo,
    this landing's authorization covers its landing by the same route.
 4. Close or queue obligations the change touched. Queue items that need the owner's sign-off
    for [`duck-decide`](../duck-decide/SKILL.md); the doer never closes them.
-5. Clean up: load [`duck-sweep`](../duck-sweep/SKILL.md) and follow its step 3 against the
-   recorded candidate and landed SHAs. Before removal, check
+5. Clean up: load [`duck-sweep`](../duck-sweep/SKILL.md) and follow its step 3 against the recorded
+   candidate and landed SHAs. Before removal, check
    `git status --short --untracked-files=all --ignored`. Unknown files stay kept until the owner
    decides. Verify kept files at their durable home. Delete nothing on a classifier's guess. If a
-   cleanup is held on a queued `duck-sweep` keep decision, the landing is still complete and
-   recorded, and step 3's entry names the pending worktree. Record a resumable boundary. If the
-   host and task allow, continue other authorized work.
+   queued `duck-sweep` keep decision holds the cleanup, the landing is still complete. Step 3's
+   entry then names the pending worktree. Record a resumable boundary. If the host and task allow,
+   continue other authorized work.
 
 ## Release
 
@@ -97,14 +102,11 @@ These rules still apply:
 
 - The preconditions still bind.
 - The gate covers the last release tag through the candidate
-  ([`duck-review`](../duck-review/SKILL.md)'s code-release target).
+  ([`duck-review`](../duck-review/SKILL.md)'s code-release target). If the base added commits, the
+  release waits until the release gate covers them too. So does a merge whose push publishes the
+  release.
 - Last, the landing reads back what the procedure produced.
 - Step 3's record names the version and tag.
 
 If you found none, the request is a landing (merge, read back, record, clean up), and the report
 says no release procedure was found. Tagging and publishing wait for one.
-
-## Common mistakes
-
-- You leave the worktree "for reference". The record is the reference; the worktree is debt.
-- You skip the base check because the branch is "fresh". It was fresh only at your last fetch.

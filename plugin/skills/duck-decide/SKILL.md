@@ -7,15 +7,12 @@ description: Walk the owner through the decisions they have been ducking, one at
 
 Present blocking decisions **one at a time, in full, in plain language** (for a batch, see Order).
 
-Follow the user's language unless they ask otherwise. Keep commands, paths, identifiers,
-quoted errors and machine-readable verdicts unchanged; the duck asks for evidence in any language.
-
 ## Per decision, present
 
 1. **Context**: what the decision unblocks and why the owner decides it, readable at a glance.
 2. **Options**: two to four real options with concrete tradeoffs, gains and risks. Include material
-   cost or schedule when relevant. Sunk effort does not justify keeping a defect. A single option offers
-   no decision.
+   cost or schedule when relevant. Sunk effort does not justify keeping a defect. A single option
+   offers no decision.
 3. **Recommendation**: one, with the reason in one sentence.
 4. **Wait on the dependent action.** If standalone, stop until the owner answers. Inside a workflow,
    return the pending decision to the caller. The caller owns independent work with its own

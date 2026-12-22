@@ -10,10 +10,7 @@ case"**. Unmerged work gets an explicit merge-or-delete decision. One preservati
 every deletion path: an entry marked **keep** moves to
 its durable home and is verified there before its container is removed.
 
-Follow the user's language unless they ask otherwise. Keep commands, paths, identifiers,
-quoted errors and machine-readable verdicts unchanged; the duck asks for evidence in any language.
-Before a step that requires the procedure of a skill, load that skill. Follow its named section
-within existing authority. A conditional or routing mention needs no load until it applies.
+Load a linked skill before you follow its named part, within existing authority.
 
 ## Sweep per repo
 

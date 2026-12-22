@@ -9,10 +9,7 @@ An attack names the claim it can refute, executes the attempt, and observes the 
 opinion are not an attack. Survival of the selected attacks establishes only that scope. The doer
 reports findings. The authorized caller repairs them and reruns the invalidated checks.
 
-Follow the user's language unless they ask otherwise. Keep commands, paths, identifiers,
-quoted errors and machine-readable verdicts unchanged; the duck asks for evidence in any language.
-Before a step that requires the procedure of a skill, load that skill. Follow its named section
-within existing authority. A conditional or routing mention needs no load until it applies.
+Load a linked skill before you follow its named part, within existing authority.
 
 ## Bound the attacks and isolate destructive work
 
@@ -37,10 +34,9 @@ attack unattempted and say so. Preserve original uncommitted and ignored files.
 
 ## Select attacks that discriminate
 
-- **Oracle check:** expect a targeted mutation or negative control to fail for the intended reason. If
-  it survives, decide if it is equivalent, irrelevant to the contract, an unnecessary mechanism, or
-  missing coverage. An import failure does not show a behavioral test catches the bug.
-  Mutation testing is one tool, not the only valid check.
+- **Oracle check:** expect a targeted mutation or negative control to fail for the intended reason.
+  If it survives, decide if it is equivalent, irrelevant to the contract, an unnecessary mechanism,
+  or missing coverage. An import failure does not show a behavioral test catches the bug.
 - **Boundary and sequence abuse:** malformed, empty, large, duplicate, reordered, stale or
   concurrent inputs, derived from reachable paths and input classes. State limits; do not claim
   every input was exhausted.
@@ -52,13 +48,13 @@ attack unattempted and say so. Preserve original uncommitted and ignored files.
   suite can omit the integration that decides the user-visible outcome.
 
 Choose the highest-consequence plausible failures first. A focused proof can use one attack. A broad
-break covers material contracts in its agreed scope. After a defect, keep checking remaining
-material claims unless they depend on the broken prerequisite. Respect owner effort limits. Report
-blocked or unattempted attacks; do not claim they survived.
+break covers every material contract in scope. After a defect, keep checking remaining material
+claims unless they depend on the broken prerequisite. Report blocked or unattempted attacks; do not
+claim they survived.
 
 Differential results are leads, not verdicts. Resolve differences against an independent contract,
-with permitted order, nondeterminism and tolerances normalized. One wrong result does not make
-both implementations wrong. Identical results can share a defect.
+with permitted order, nondeterminism and tolerances normalized. Identical results can share a
+defect.
 
 ## Report and hand off
 
@@ -71,11 +67,10 @@ Capture for each attack:
 - the final state.
 
 Read exit status directly: a pipeline can report a filter's status instead of the artifact's. A
-defect is a contract violation observed directly. A captured invariant breach counts once, even if
-a race will not trigger twice. Reproduce when the capture is inconclusive. Record repeatability
-apart from strength. Distinguish suspected failures from substantiated ones. Keep the complete
-finding list, grouped by affected claim and consequence. Rank it when the owner asks. Report
-no-finding attacks and limits under the same evidence standard.
+defect is a contract violation observed directly. A captured invariant breach counts once, even if a
+race will not trigger twice. Reproduce when the capture is inconclusive. Distinguish suspected
+failures from substantiated ones. Group all findings by affected claim and consequence. Report
+attacks that found nothing too.
 
 Use [`duck-proof`](../duck-proof/SKILL.md)'s durable-home rules for a downstream handoff:
 `break-rN.md` or an explicit section of the shared work record, with restored-state confirmation

@@ -9,18 +9,14 @@ This skill is read-only and answers "what's next" from the repo's registries, wi
 full-document re-read or action. Send writes (close, approve, park) to the repo's disposition
 workflow.
 
-Follow the user's language unless they ask otherwise. Keep commands, paths, identifiers,
-quoted errors and machine-readable verdicts unchanged; the duck asks for evidence in any language.
-Before a step that requires the procedure of a skill, load that skill. Follow its named section
-within existing authority. A conditional or routing mention needs no load until it applies.
+Load a linked skill before you follow its named part, within existing authority.
 
 ## Locate registries (detect, don't configure)
 
 **The repo's own instruction files say where work lives.** Read them first, including locations they
 name outside the checkout. Use what the repo has: item lists with states, active work-item
 directories, and open PRs and issues from the host's CLI (`gh pr list`). Identify a registry by its
-contents, never its name. `STATUS.md`, `BACKLOG.md`, `TODO.md` and a delivery README are recurring
-shapes, not a lookup table. If none exists, say so and ask once where the backlog lives. Remember it
+contents, never its name. If none exists, say so and ask once where the backlog lives. Remember it
 for the session.
 
 **An in-repo miss is not an empty backlog.** Before you report "nothing open", confirm the scan
@@ -29,8 +25,8 @@ covered every registry the instruction files name.
 ## Scan
 
 Get item IDs, states and blockers with targeted `grep`/`rg`. Read only the item sections that pass
-the filter, never a large document in full. For a readiness question on named IDs, check only those
-items and their gate state (PR open, review verdict, CI green).
+the filter. For a readiness question on named IDs, check only those items and their gate state (PR
+open, review verdict, CI green).
 
 ## Answer shape
 

@@ -8,10 +8,7 @@ description: Hold a branch, PR or document to the one thing it was opened for; n
 Expect a unit of work to carry parts that belong elsewhere. Sort the unit part by part against its
 intent. Before any part leaves, show the pieces sum to the original.
 
-Follow the user's language unless they ask otherwise. Keep commands, paths, identifiers,
-quoted errors and machine-readable verdicts unchanged; the duck asks for evidence in any language.
-Before a step that requires the procedure of a skill, load that skill. Follow its named section
-within existing authority. A conditional or routing mention needs no load until it applies.
+Load a linked skill before you follow its named part, within existing authority.
 
 A question ("what doesn't belong?") gets the classification and no edits. An instruction to
 extract authorizes only the new units. Removal of the moved parts from the original needs an
