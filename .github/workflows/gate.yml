@@ -1,6 +1,8 @@
 # A gate that depends on someone remembering is not a gate.
 name: gate
 on: [push, pull_request]
+permissions:
+  contents: read
 jobs:
   validate:
     runs-on: ubuntu-latest
