@@ -1,19 +1,19 @@
 # Scan a first public push
 
 Read this when a landing is a repository's first push to a public remote, or the push that makes
-it public. `$SP` is the scratch directory `duck-review`'s dispatch mechanics defines.
+it public.
 
-Build a throwaway bare repository of what will be public:
+Build a throwaway bare repository of what will be public, in the scratch directory:
 
-- For a first push, run `git init --bare "$SP/pub.git"`.
-- For a visibility flip, run `git clone --mirror <remote> "$SP/pub.git"`: every existing ref goes
-  public too.
+- For a first push, start from an empty bare repository.
+- For a visibility flip, start from a mirror clone of the remote: every existing ref goes public
+  too.
 
-Push the refs (`git push "$SP/pub.git" <refs>`). Then read every object as stored:
-`git -C "$SP/pub.git" rev-list --objects --all | cut -d' ' -f1 |
-git -C "$SP/pub.git" cat-file --batch | grep -a -c <pattern>`. Locate a hit with
-`git -C "$SP/pub.git" grep -a <pattern> $(git -C "$SP/pub.git" rev-list --all)` and
-`git -C "$SP/pub.git" log --all --grep=<pattern>`.
+Push the refs to it. Then read every object as stored: list all objects of all refs with
+`git rev-list --objects --all`, print each one by its id with
+`git cat-file --batch`, and search the bytes as
+text for each pattern. Locate a hit with `git grep -a` over every revision, and with
+`git log --all --grep` for messages.
 
 Scan the throwaway, not the working repository:
 

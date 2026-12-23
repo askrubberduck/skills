@@ -149,8 +149,7 @@ Every handoff, from any skill, carries:
 - the next authorized action and who owns it.
 
 The records home holds `proof-rN.md`, `break-rN.md`, `race-rN.md`, review reports, landing
-outcomes, `defect-classes.md` and `merge-pin-<host>.md`. Dispatch measurements live in
-`~/.askrubberduck/`.
+outcomes, `defect-classes.md` and `merge-pin-<host>.md`.
 
 Use `proof-rN.md` when the consumer expects it. Otherwise, give the exact section of a shared work
 record. Evidence and referenced artifacts must survive the handoff. Raw logs and CLI stdout stay in

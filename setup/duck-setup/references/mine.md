@@ -37,3 +37,16 @@ Keep the extracted rows in scratch, because they hold raw prompt text; only coun
 output. Put every `partial:` line into the report. Also report this limit: the fold drops a fork
 prompt that retypes the parent's next one. The store does not mark where replay ends. A store
 this page does not describe yields nothing. Locate it first, or mark the result partial.
+
+## Read the ledger
+
+Read `~/.askrubberduck/dispatches.tsv`. A pin's outage rate above 20%, or its minutes drifting by
+half from its mean, is a lesson candidate. Each is one occurrence for `duck-learn`'s evidence bar.
+Seats that ran as duckdock subchats have no row there; take them from the review reports and stage
+receipts, and leave their minutes unknown.
+
+## Look for new models
+
+Compare `agy models` with the pins in `~/.askrubberduck/config.toml`. Codex prints no list, so the
+owner names its new pins. Queue each new pin through `duck-decide`; the owner changes that file, not
+a skill.

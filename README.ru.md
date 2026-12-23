@@ -1,4 +1,4 @@
-<!-- translation-source: README.md sha256=c708ee1995095f99e7d8bb339ebf261d01a914e5b8d531782de585ff8e11b85d -->
+<!-- translation-source: README.md sha256=b0082a7e120fdbe9ba1fad479baaf1551c5382f67e0527f98f63387c2140750d -->
 
 <p align="center">
   <img src="assets/logo.svg" width="112" alt="askrubberduck">
@@ -80,11 +80,11 @@ claude plugin install askrubberduck@askrubberduck --yes
 ```bash
 git clone https://github.com/askrubberduck/skills ~/askrubberduck-skills
 mkdir -p ~/.claude/skills
-ln -sf ~/askrubberduck-skills/plugin/skills/* ~/.claude/skills/
+ln -sf ~/askrubberduck-skills/{plugin/skills,setup}/* ~/.claude/skills/
 ```
 
-Делал симлинки до v3.24.0? Навыки переехали в `plugin/skills/`. Сделай `git pull` и запусти
-строку с `ln -sf` ещё раз: она заменит старые ссылки.
+Делал симлинки до v3.26.0? Навыки переехали в `plugin/skills/`, а в `setup/` появился `duck-setup`.
+Сделай `git pull` и запусти строку с `ln -sf` ещё раз: она заменит старые ссылки.
 
 **Облачные сессии.** Claude Code в браузере, `claude --cloud` и routines клонируют репозиторий в
 чистый контейнер и `~/.claude/` не видят. Пропиши плагин в `.claude/settings.json` репозитория —
@@ -116,11 +116,11 @@ codex plugin add askrubberduck@askrubberduck
 ```bash
 git clone https://github.com/askrubberduck/skills ~/askrubberduck-skills
 mkdir -p ~/.agents/skills
-ln -sf ~/askrubberduck-skills/plugin/skills/* ~/.agents/skills/
+ln -sf ~/askrubberduck-skills/{plugin/skills,setup}/* ~/.agents/skills/
 ```
 
-Делал симлинки до v3.24.0? Навыки переехали в `plugin/skills/`. Сделай `git pull` и запусти
-строку с `ln -sf` ещё раз: она заменит старые ссылки.
+Делал симлинки до v3.26.0? Навыки переехали в `plugin/skills/`, а в `setup/` появился `duck-setup`.
+Сделай `git pull` и запусти строку с `ln -sf` ещё раз: она заменит старые ссылки.
 
 `npx skills add askrubberduck/skills` делает то же самое через CLI `skills` и сам выбирает папку
 под каждого агента. Если агент читает `AGENTS.md`, но навыки сам не находит, вставь туда
@@ -128,6 +128,13 @@ ln -sf ~/askrubberduck-skills/plugin/skills/* ~/.agents/skills/
 
 Если плагин уже установлен, отдельные симлинки в тот же профиль не добавляй: агент покажет каждый
 навык дважды.
+
+### Без `duck-setup`
+
+Если установлена только папка `plugin/`, например из каталога плагинов Claude, `duck-setup` в ней нет.
+Тогда утка не запускает модели других вендоров и не читает твой конфиг. Лимиты — по умолчанию.
+Независимое ревью и гонка сообщат, что участника нет, если его не даёт сам хост. Все способы
+установки выше ставят и `duck-setup`.
 
 ### Как вызвать
 
@@ -160,6 +167,7 @@ ln -sf ~/askrubberduck-skills/plugin/skills/* ~/.agents/skills/
 | `duck-roast` | Разносит решение целиком, пока не вылезут слабые места; каждое замечание должно быть обосновано, а раунд — закончиться |
 | `duck-run` | Проверяет цель, строит план, делает и доказывает результат; «локально» значит локально |
 | `duck-scan` | Показывает, что можно брать, что заблокировано и что осталось, ничего не трогая; за спрос денег не берут |
+| `duck-setup` | Рассказать остальным уткам, как настроена эта машина: модели ревьюеров, способы их запуска, где лежат сессии и твой порядок релиза |
 | `duck-shape` | Заставляет каждый слой оправдать своё существование; вырезает то, чего задача не просила |
 | `duck-split` | Держит ветку, PR или документ в рамках одной задачи, ради которой их открыли; зайцем никто не едет, по дороге ничего не теряется |
 | `duck-sweep` | Вычищает старые ветки, worktree, копии, временные папки и правила игнорирования; в пруду чисто |

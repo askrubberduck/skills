@@ -142,8 +142,9 @@ Only the owner settles a genuinely new product, policy or scope decision.
 
 Before the first review, record the outcome, non-goals, required contracts, acceptance checks,
 release policy, participants and effort bound, and carry that baseline across rounds. The round
-ceiling is `[bounds].review_rounds`, or `[bounds].trust_rounds` for trust-touching work, which
-`dispatch.py` enforces outside duckdock, unless the owner or repository sets another. Inside the
+ceiling is `[bounds].review_rounds` (default 3), or `[bounds].trust_rounds` (default 2) for
+trust-touching work, unless the owner, through `duck-setup` when it is available, or the repository
+sets another. Inside the
 ceiling, stop on evidence, per the challenge reference. A new frame, reviewer or task name does not
 reset it. Transport retries follow [`duck-review`](../duck-review/SKILL.md)'s separate bounded
 outage rule.

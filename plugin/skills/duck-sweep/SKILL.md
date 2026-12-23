@@ -44,8 +44,8 @@ Load a linked skill before you follow its named part, within existing authority.
 4. Scratch dirs: find ad-hoc temp dirs outside the sanctioned scratchpad (`<repo>-tmp*` in the home
    directory, `<repo>*` in the system temp directory, stray review-tmp dirs). The scratchpad
    is disposable; never sweep it per file. A non-git dir has no merge evidence. Inventory every
-   entry, hidden ones included (`ls -laR`), and give each step 3's keep-or-delete decision. Run
-   `rm -rf` on the dir only when nothing in it remains marked keep.
+   entry, hidden ones included (`ls -laR`), and give each step 3's keep-or-delete decision. Delete
+   the dir only when nothing in it remains marked keep.
 5. `.gitignore` audit: confirm that worktree dirs (`.worktrees/`), build output and local-config
    paths are listed and ignored. Sanity-check with `git status --ignored`.
 

@@ -20,15 +20,14 @@ authorized action.
 An explicit independent, cross-model, decorrelated or release-gate review uses the workflow below
 and needs a participant outside the doer's family. A findings-only, analysis-only or "multiple
 angles" request, or an answer to a received review, uses this in-session path. If no scope is given,
-`[review].default` in `~/.askrubberduck/config.toml` decides (default `findings`).
+the owner's `[review].default` decides (default `findings`); `duck-setup`, when available, reads it.
 [`duck-run`](../duck-run/SKILL.md) and [`duck-land`](../duck-land/SKILL.md) name the release-gate
 path when they call it. A findings pass never satisfies a required gate.
 
 Resolve the target, base, constraints and prior dispositions as in preparation steps 1–2, and for a
 re-review step 5. Use distinct lenses. A participant from another family runs through
-[dispatch](references/dispatch.md) like a gate reviewer. Where the dispatch script runs it, pass
-`--setup independent` and one `--gate` id for the whole findings pass, such as
-`findings-<PR or branch>`. Never reuse a release gate's id.
+[dispatch](references/dispatch.md) like a gate reviewer. Never record it under a
+release gate's id.
 
 Adjudicate findings against the current target with the criteria below. Answer why a value, guard or
 construction in the history exists with [`duck-why`](../duck-why/SKILL.md)'s decision trace, not a
@@ -89,12 +88,11 @@ fixed; list the rest, which stay open.
    If the previous target is unavailable or changed contracts invalidate wider evidence, name the
    gap and broaden the review. Missing material evidence bars gate approval; a standalone opinion
    may still report what it can establish.
-6. Never dispatch beyond the caller's recorded bound without the owner's recorded extension. The
-   script refuses such a round; in duckdock you keep the count. Never dispatch an unchanged
-   candidate just for a friendlier verdict. In both cases, return the unresolved status and evidence
-   without approval. A third or later round requires the caller's recorded loop diagnosis, which the
-   script takes as `--diagnosis`. Judge progress by unresolved causes, not wording or finding
-   counts.
+6. Never dispatch beyond the caller's recorded bound without the owner's recorded extension. Keep
+   the count yourself. Never dispatch an unchanged candidate just for a friendlier verdict. In both
+   cases, return the unresolved status and evidence without approval. A third or later round
+   requires the caller's recorded loop diagnosis. Judge progress by unresolved causes, not wording
+   or finding counts.
 
 Use [dispatch mechanics](references/dispatch.md) for identity, isolation, export authority and
 transport checks. Pass review material by absolute path with source access. The brief carries
@@ -182,9 +180,10 @@ Report:
 - every finding's adjudicated classification and evidence;
 - any outage or downgrade.
 
-For a duckdock seat, the report also carries the fields that dispatch mechanics list.
+The report also carries the fields that `duck-setup`, when it is available, lists for a seat.
 
 **Write that report where the landing gate can read it**: the durable records home of the receipts.
-Never keep it only in the caller's context or `$SP`, and never commit it on the candidate branch.
+Never keep it only in the caller's context or the scratch directory, and never commit it on the
+candidate branch.
 
 Then stop.

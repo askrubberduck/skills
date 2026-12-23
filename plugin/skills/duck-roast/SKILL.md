@@ -40,9 +40,8 @@ comments and old code are leads, not proof.
 Choose method, participants and effort bound with [`duck-review`](../duck-review/SKILL.md)'s
 [challenge selection](../duck-review/references/challenge.md). Label a focused self-critique as
 such. For external participants, use its [dispatch mechanics](../duck-review/references/dispatch.md)
-with the required authorization and identity checks; the rows of script seats
-carry `stage = roast`. Give independent critics the same constraints and complementary
-questions, not each other's conclusions.
+with the required authorization and identity checks. Give independent critics the same constraints
+and complementary questions, not each other's conclusions.
 
 Name each finding's violated contract or concrete cost and cite its source. When feasible,
 execute a counterexample. Separate demonstrated defects, supported maintenance findings and untested
@@ -50,8 +49,8 @@ suspicions. Propose the fix at the level the evidence refutes, deletion or reuse
 suffices. Do not rank by lines removed, file age or reviewer confidence.
 
 Group findings by cause and drop discarded hunches. On a later pass, say how each disputed finding
-was settled. The pass ceiling is `[bounds].roast_passes` (default 2), which `dispatch.py` enforces
-outside duckdock, unless the user supplies another. Another pass needs an unresolved question and
+was settled. The pass ceiling is `[bounds].roast_passes` (default 2), unless the user or
+`duck-setup`, when it is available, supplies another. Another pass needs an unresolved question and
 new evidence or a materially different approach. Never repeat until the finding list is empty or
 every critic agrees.
 

@@ -28,6 +28,8 @@ from typing import Any, Callable
 
 NAME = "askrubberduck"
 SKILLS = "plugin/skills"
+SETUP = "setup"  # skills that only a GitHub install or a linked clone loads
+SKILL_FOLDERS = ["./plugin/skills/", "./setup/"]
 # Fixed by convention and not this gate's business beyond parsing: a manifest that loads is a
 # manifest install can read. What it says is set; that it is JSON is what can break.
 MANIFESTS = (
@@ -54,8 +56,8 @@ def check_codex(codex: dict[str, Any], errors: list[str]) -> None:
     """The only manifest with structure beyond parsing: it points at the skills directory,
     declares the UI interface Codex renders, and must not quietly grow capabilities."""
     where = ".codex-plugin/plugin.json"
-    if codex.get("skills") != "./plugin/skills/":
-        errors.append(f'{where}: skills must be "./plugin/skills/", got {codex.get("skills")!r}')
+    if codex.get("skills") != SKILL_FOLDERS:
+        errors.append(f"{where}: skills must be {SKILL_FOLDERS}, got {codex.get('skills')!r}")
     for key in ("mcpServers", "apps", "hooks"):
         if key in codex:
             errors.append(f"{where}: unrequested capability {key!r}")
@@ -83,7 +85,7 @@ def check_layout(root: Path, manifests: dict[str, Any], errors: list[str]) -> No
     the root marketplace entry must keep source ./ (dispatch.py rides along) and name the skills."""
     entry = (manifests[".claude-plugin/marketplace.json"].get("plugins") or [{}])[0]
     where = ".claude-plugin/marketplace.json"
-    for key, wanted in (("source", "./"), ("skills", "./plugin/skills/")):
+    for key, wanted in (("source", "./"), ("skills", SKILL_FOLDERS)):
         if entry.get(key) != wanted:
             errors.append(f"{where}: plugin {key} must be {wanted!r}, got {entry.get(key)!r}")
     for path in sorted((root / "plugin").rglob("*")):
@@ -94,6 +96,36 @@ def check_layout(root: Path, manifests: dict[str, Any], errors: list[str]) -> No
             errors.append(f"{where}: the plugin directory refuses this file type")
         elif path.read_bytes()[:2] == b"#!":
             errors.append(f"{where}: the plugin directory refuses a file that starts with #!")
+        elif path.suffix.lower() in {".md", ".txt", ".json", ".yaml", ".yml"}:
+            check_directory_words(root, path, errors)
+
+
+# The directory matches words, not meaning, and refuses instructions that live outside the plugin.
+# Text that needs one of these belongs in setup/. Its full list is not public: this is what it named.
+DIRECTORY_WORDS = {
+    "a settings, agent or credentials file": re.compile(
+        r"\b(CLAUDE|AGENTS|GEMINI)\.md\b|\.mcp\.json|\bsettings(\.local)?\.json|\bcredentials?\b|"
+        r"\bconfig\.toml\b|~/\.", re.I),
+    "a hook": re.compile(r"\bhooks?\b|\b(Session|Pre|Post)\w*(Start|ToolUse)\b", re.I),
+    "a variable": re.compile(r"\$(?!askrubberduck:)\{?[A-Za-z_]"),
+    "a script or another agent's command": re.compile(
+        r"\bdispatch\.py\b|\bclaude (-p|doctor|plugin)|\bcodex (exec|plugin)|\bagy\b|\bduckdock\b|"
+        r"--(allowed-?tools|plugin-dir|setting-sources)|\bpython3? ", re.I),
+    "an install or download command": re.compile(
+        r"\b(npm|npx|pip|pipx|uvx|brew|curl|wget)\b|\bgit clone\b|\brm -rf\b", re.I),
+    "a shell block": re.compile(r"^\s*```(bash|sh|zsh|shell)\b", re.M),
+}
+
+
+def check_directory_words(root: Path, path: Path, errors: list[str]) -> None:
+    where, text = str(path.relative_to(root)), path.read_text(errors="replace")
+    for kind, pattern in DIRECTORY_WORDS.items():
+        if hit := pattern.search(text):
+            errors.append(f"{where}: the plugin directory refuses {kind}: {hit[0].strip()!r}")
+    for target in re.findall(r"(?:\]\(|^\s*\[[^\]]+\]:\s*)<?([^\s)>]+)", text, re.M):
+        if ":" not in target and not (path.parent / target.split("#")[0]).resolve().is_relative_to(
+                (root / "plugin").resolve()):
+            errors.append(f"{where}: link leaves the plugin: {target!r}")
 
 
 def check_versions(manifests: dict[str, Any], errors: list[str]) -> None:
@@ -114,11 +146,13 @@ def check_versions(manifests: dict[str, Any], errors: list[str]) -> None:
 # verdicts when it was not followed, so a dispatch example without the rule beside it is a defect.
 DISPATCH = re.compile(r"^\s*(codex exec|agy |python3 \"\$DISPATCH\" )", re.M)
 BY_PATH = "by absolute path"
+# These state the rule for every transport and show no command.
+BY_PATH_HOMES = {"plugin/skills/duck-review/references/dispatch.md", "plugin/skills/duck-race/SKILL.md"}
 
 
 def check_dispatch_rule(where: str, body: str, errors: list[str]) -> None:
-    if DISPATCH.search(body) and BY_PATH not in body:
-        errors.append(f"{where}: shows a reviewer dispatch but never states the "
+    if (DISPATCH.search(body) or where in BY_PATH_HOMES) and BY_PATH not in body:
+        errors.append(f"{where}: covers a reviewer dispatch but never states the "
                       f"by-path rule ({BY_PATH!r})")
 
 
@@ -170,21 +204,23 @@ def visible(directory: Path) -> set[str]:
 
 def check_skill_tree(root: Path, errors: list[str]) -> set[str]:
     """The skill set is whatever is on disk."""
-    found = {path.parent.name for path in (root / SKILLS).glob("*/SKILL.md")}
+    found = {path.parent.name for home in (SKILLS, SETUP) for path in (root / home).glob("*/SKILL.md")}
     if not found:
         errors.append("plugin/skills/: no skills found")
 
     # A directory whose SKILL.md was never written is not "no skill" — it is a skill nobody can
     # see. The glob above cannot report it, so a half-added skill would ship and the count would
     # read correct.
-    for name in sorted(visible(root / SKILLS) - found):
-        if (root / SKILLS / name).is_dir():
-            errors.append(f"plugin/skills/{name}: directory without a SKILL.md")
+    for home in (SKILLS, SETUP):
+        for name in sorted(visible(root / home)):
+            if (root / home / name).is_dir() and not (root / home / name / "SKILL.md").is_file():
+                errors.append(f"{home}/{name}: directory without a SKILL.md")
     return found
 
 
 def check_skill(root: Path, name: str, found: set[str], errors: list[str]) -> None:
-    where = f"plugin/skills/{name}/SKILL.md"
+    home = SKILLS if (root / SKILLS / name).is_dir() else SETUP
+    where = f"{home}/{name}/SKILL.md"
     text = (root / where).read_text(errors="replace")
     frontmatter = re.match(r"^---\n(.*?)\n---\n", text, re.S)
     if not frontmatter:
@@ -215,16 +251,16 @@ def check_skill(root: Path, name: str, found: set[str], errors: list[str]) -> No
             errors.append(f"{where}: description contains {token!r} — a plain YAML scalar ends "
                           "there, so no host can load the skill")
 
-    interface_path = root / SKILLS / name / "agents" / "openai.yaml"
+    interface_path = root / home / name / "agents" / "openai.yaml"
     try:
         interface_text = interface_path.read_text()
     except OSError as exc:
-        errors.append(f"plugin/skills/{name}/agents/openai.yaml: missing or unreadable: {exc}")
+        errors.append(f"{home}/{name}/agents/openai.yaml: missing or unreadable: {exc}")
     else:
         wanted = ["display_name", "short_description", "default_prompt"]
         keys = re.findall(r"^\s+([a-z_]+):", interface_text, re.M)
         if not interface_text.startswith("interface:") or keys != wanted:
-            errors.append(f"plugin/skills/{name}/agents/openai.yaml: expected an interface block with "
+            errors.append(f"{home}/{name}/agents/openai.yaml: expected an interface block with "
                           f"{', '.join(wanted)}")
 
     body = text[frontmatter.end():]
@@ -240,7 +276,7 @@ def check_skill(root: Path, name: str, found: set[str], errors: list[str]) -> No
     for hit in re.findall(r"[$/]?askrubberduck:[a-z-]+", body):
         errors.append(f"{where}: namespaced cross-skill reference {hit!r} "
                       "does not resolve on standalone installs")
-    documents = [root / where, *sorted((root / SKILLS / name / "references").rglob("*.md"))]
+    documents = [root / where, *sorted((root / home / name / "references").rglob("*.md"))]
     for document in documents:
         content = document.read_text(errors="replace")
         location = str(document.relative_to(root))
@@ -299,7 +335,7 @@ def check_config_keys(root: Path, readme: str, errors: list[str]) -> None:
             if stated.get(key) != default:
                 errors.append(f"{name}: [bounds].{key} = {stated.get(key)!r}, dispatch.py applies "
                               f"{default!r}")
-    for path in sorted((root / SKILLS).glob("*/**/*.md")):
+    for path in sorted(p for home in (SKILLS, SETUP) for p in (root / home).glob("*/**/*.md")):
         body = path.read_text(errors="replace")
         where = str(path.relative_to(root))
         for section, key in sorted(set(CONFIG_KEY.findall(body))):
@@ -371,12 +407,12 @@ CASES: list[tuple[str, str, Callable[[Path], None]]] = [
     ("missing dispatch resource", "missing linked resource",
      lambda c: (c / "plugin/skills/duck-review/references/dispatch.md").unlink()),
     ("reference dispatch without by-path rule", "never states the by-path rule",
-     lambda c: edit(c, "plugin/skills/duck-review/references/dispatch.md", "by absolute path", "somehow")),
+     lambda c: edit(c, "setup/duck-setup/references/dispatch.md", "by absolute path", "somehow")),
     ("reference unbalanced fence", "unbalanced",
      lambda c: (c / "plugin/skills/duck-review/references/challenge.md").write_text("```\n")),
     ("invalid manifest JSON", "invalid or unreadable JSON",
      lambda c: (c / ".codex-plugin/plugin.json").write_text("{")),
-    ("codex skills path", 'skills must be "./plugin/skills/"',
+    ("codex skills path", "skills must be ['./plugin/skills/', './setup/']",
      lambda c: rewrite_json(c / ".codex-plugin/plugin.json", lambda m: m.__setitem__("skills", "./x/"))),
     ("codex unrequested capability", "unrequested capability",
      lambda c: rewrite_json(c / ".codex-plugin/plugin.json", lambda m: m.__setitem__("hooks", {}))),
@@ -413,7 +449,7 @@ CASES: list[tuple[str, str, Callable[[Path], None]]] = [
      lambda c: rewrite_json(c / "plugin/.claude-plugin/plugin.json",
                             lambda m: m.__setitem__("version", "9.9.9"))),
     ("dispatch without the by-path rule", "never states the by-path rule",
-     lambda c: edit(c, "plugin/skills/duck-race/SKILL.md", "by absolute path", "somehow")),
+     lambda c: edit(c, "setup/duck-setup/references/race.md", "by absolute path", "somehow")),
     ("required reference names a retired skill", "REQUIRED_REFERENCES names duck-shape",
      lambda c: shutil.rmtree(c / "plugin/skills/duck-shape")),
     ("required reference deleted", "must reference `duck-shape`",
@@ -431,7 +467,7 @@ CASES: list[tuple[str, str, Callable[[Path], None]]] = [
     ("GitHub install drops the script", "plugin source must be './'",
      lambda c: rewrite_json(c / ".claude-plugin/marketplace.json",
                             lambda m: m["plugins"][0].__setitem__("source", "./plugin"))),
-    ("GitHub install misses the skills", "plugin skills must be './plugin/skills/'",
+    ("GitHub install misses the skills", "plugin skills must be ['./plugin/skills/', './setup/']",
      lambda c: rewrite_json(c / ".claude-plugin/marketplace.json",
                             lambda m: m["plugins"][0].__setitem__("skills", "./skills/"))),
     ("script inside the plugin", "refuses this file type",
@@ -440,6 +476,28 @@ CASES: list[tuple[str, str, Callable[[Path], None]]] = [
      lambda c: (c / "plugin/.probe.py").write_text("#!/bin/sh\n")),
     ("shebang inside the plugin", "starts with #!",
      lambda c: (c / "plugin/skills/duck-scan/run.md").write_text("#!/bin/sh\n")),
+    ("setup skill directory without a SKILL.md", "setup/duck-ghost: directory without a SKILL.md",
+     lambda c: (c / "setup/duck-ghost").mkdir()),
+    *((f"plugin text names {kind}", f"refuses {kind}",
+       lambda c, text=text: (c / "plugin/skills/duck-scan/note.md").write_text(text))
+      for kind, text in (("a settings, agent or credentials file", "Read AGENTS.md first.\n"),
+                         ("a hook", "Add a hook.\n"), ("a variable", "Write to $SP.\n"),
+                         ("a script or another agent's command", "Run dispatch.py.\n"),
+                         ("an install or download command", "Use npx.\n"),
+                         ("a shell block", "```bash\nls\n```\n"))),
+    *((f"plugin {name} is scanned", f"{name}: the plugin directory refuses", mutate) for name, mutate in (
+        ("skills/duck-scan/agents/openai.yaml", lambda c: edit(
+            c, "plugin/skills/duck-scan/agents/openai.yaml", "Show the", "Read AGENTS.md. Show the")),
+        (".claude-plugin/plugin.json", lambda c: rewrite_json(
+            c / "plugin/.claude-plugin/plugin.json", lambda m: m.__setitem__("description", "A hook."))))),
+    *((f"{where} drops the by-path rule", "never states the by-path rule",
+       lambda c, where=where: edit(c, where, "by absolute path", "somehow")) for where in sorted(BY_PATH_HOMES)),
+    ("setup config key missing from README", "`[dispatch].script` is not in README",
+     lambda c: edit(c, "README.md", "\nscript = ", "\nscrpt = ")),
+    ("plugin reference link leaves the plugin", "link leaves the plugin",
+     lambda c: (c / "plugin/skills/duck-scan/note.md").write_text("[x][y]\n\n[y]: ../../../README.md\n")),
+    ("plugin link leaves the plugin", "link leaves the plugin",
+     lambda c: (c / "plugin/skills/duck-scan/note.md").write_text("[x](../../../README.md)\n")),
 ]
 
 
@@ -504,7 +562,7 @@ def main() -> int:
             print(f"ERROR: {error}")
         return 1
     suffix = " and corruption self-tests" if args.self_test else ""
-    skills = len(list((root / SKILLS).glob("*/SKILL.md")))
+    skills = sum(len(list((root / home).glob("*/SKILL.md"))) for home in (SKILLS, SETUP))
     print(f"distribution validation passed ({skills} skills{suffix})")
     return 0
 
