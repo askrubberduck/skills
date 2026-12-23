@@ -80,8 +80,8 @@ Return READY when units and checks are actionable with no substantiated blocker.
 refuted premise, missing evidence or owner decision and the dependent work. Report actual
 challenge participants and unresolved findings. Label a solo draft as solo.
 
-Bound critique before dispatch: `[bounds].plan_rounds` (default 2), which `dispatch.py` enforces
-outside duckdock, unless the owner sets another limit. Another round needs new evidence or a
+Bound critique before dispatch: `[bounds].plan_rounds` (default 2), unless the owner, through
+`duck-setup` when it is available, sets another limit. Another round needs new evidence or a
 materially changed approach. At the bound, stop redispatch and preserve unresolved claims.
 
 For a durable execution handoff, update one existing plan under

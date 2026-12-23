@@ -9,7 +9,7 @@ Prove it once per host, mechanism and CLI version, on a throwaway remote copy:
    success.
 2. Advance the base, rerun it, and record the quoted refusal.
 
-Keep both: a refusal alone also fits bad credentials. Record the proof as
+Keep both: a refusal alone also fits a failed login. Record the proof as
 `merge-pin-<host>.md` at the durable records home, with the invocation string, CLI version and
 date. Reuse it while both match; if either changes, re-prove it.
 

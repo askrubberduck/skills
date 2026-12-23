@@ -1,0 +1,4 @@
+interface:
+  display_name: "Duck Setup"
+  short_description: "Show the ducks how this machine is set up"
+  default_prompt: "Use $askrubberduck:duck-setup to read my duck configuration. Show the pins, the ceilings and how a participant would run. Change nothing."

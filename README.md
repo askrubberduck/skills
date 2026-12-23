@@ -76,11 +76,11 @@ Or link a clone into your personal skills directory, which loads them unnamespac
 ```bash
 git clone https://github.com/askrubberduck/skills ~/askrubberduck-skills
 mkdir -p ~/.claude/skills
-ln -sf ~/askrubberduck-skills/plugin/skills/* ~/.claude/skills/
+ln -sf ~/askrubberduck-skills/{plugin/skills,setup}/* ~/.claude/skills/
 ```
 
-Linked before v3.24.0? The skills moved to `plugin/skills/`. Run `git pull`, then the `ln -sf`
-line again: it replaces the old links.
+Linked before v3.26.0? The skills moved to `plugin/skills/`, and `duck-setup` is new in `setup/`. Run
+`git pull`, then the `ln -sf` line again: it replaces the old links.
 
 **Cloud sessions.** Claude Code on the web, `claude --cloud`, and routines clone the repo into a
 fresh container and never read `~/.claude/`. Declare the plugin in the repository's
@@ -112,11 +112,11 @@ Link the clone into the directory these hosts share:
 ```bash
 git clone https://github.com/askrubberduck/skills ~/askrubberduck-skills
 mkdir -p ~/.agents/skills
-ln -sf ~/askrubberduck-skills/plugin/skills/* ~/.agents/skills/
+ln -sf ~/askrubberduck-skills/{plugin/skills,setup}/* ~/.agents/skills/
 ```
 
-Linked before v3.24.0? The skills moved to `plugin/skills/`. Run `git pull`, then the `ln -sf`
-line again: it replaces the old links.
+Linked before v3.26.0? The skills moved to `plugin/skills/`, and `duck-setup` is new in `setup/`. Run
+`git pull`, then the `ln -sf` line again: it replaces the old links.
 
 `npx skills add askrubberduck/skills` does the same through the `skills` CLI and picks the
 directory per host. A host that reads `AGENTS.md` but discovers no skills gets
@@ -124,6 +124,13 @@ directory per host. A host that reads `AGENTS.md` but discovers no skills gets
 
 Do not add standalone links to a profile that already has the plugin; the host then lists every
 skill twice.
+
+### Without `duck-setup`
+
+An install that carries only `plugin/`, such as one from the Claude plugin directory, has no
+`duck-setup`. The duck then starts no other vendor's model and reads no config of yours. The bounds
+are the defaults. An independent review or a race reports the missing participant, unless your host
+offers one. Every install route above carries `duck-setup`.
 
 ### What you type
 
@@ -157,6 +164,7 @@ resolves.
 | `duck-roast` | Roast the whole solution until its weak claims show; a finding must earn its place, and a round must end |
 | `duck-run` | Challenge the goal, shape the plan, build it, and make it prove itself; local means local |
 | `duck-scan` | Find ready, blocked, and remaining work without changing anything; looking is free |
+| `duck-setup` | Tell the other ducks how this machine is set up: reviewer pins, transports, transcript stores and your release procedure |
 | `duck-shape` | Make every layer earn its place; cut the machinery the problem never asked for |
 | `duck-split` | Hold a branch, PR or document to the one thing it was opened for; nothing rides along, nothing falls off |
 | `duck-sweep` | Clean out stale branches, worktrees, checkouts, scratch directories, and ignore rules; the pond stays clean |

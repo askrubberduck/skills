@@ -205,6 +205,17 @@
       }
     },
     {
+      "skill": "duck-setup",
+      "prompts": {
+        "en": [
+          "Show how the ducks are configured on this machine: which reviewer pins and round limits apply."
+        ],
+        "ru": [
+          "покажи, как настроены утки на этой машине"
+        ]
+      }
+    },
+    {
       "skill": "duck-shape",
       "prompts": {
         "en": [

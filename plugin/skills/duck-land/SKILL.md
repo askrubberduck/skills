@@ -60,7 +60,7 @@ it. Name any evidence that can no longer be recovered. Merge nothing.
    method, use the sole method the remote allows. If several remain, follow the owner's stated
    preference; without one, the owner chooses.
    - **Policy.** Where the host exposes server-side rules
-     (`gh api repos/<owner>/<repo>/rulesets`, branch protection), they are the policy, whether or
+     (rulesets, branch protection), they are the policy, whether or
      not your account can bypass them. **A landing this run cannot make within the rules is an
      owner decision, never a route around them** ([`duck-decide`](../duck-decide/SKILL.md)).
    - **Shape.** Use the permitted merge method and commit format. Do not rewrite a reviewed
@@ -92,10 +92,10 @@ A release runs a described process, never one this skill invents. Two places can
 
 1. The repository's own release procedure. Find it by what it says (versioning, tagging,
    publishing), not by file name. Its rules come first.
-2. `[release].procedure` (default unset) in `~/.askrubberduck/config.toml`, or a bare `procedure` in
-   the origin's `[repo."<origin>"]` table: a path to a procedure the owner keeps outside the
-   repository. It fills what the repository leaves open and replaces a repository rule only where
-   it says so. Quote nothing from it into public text.
+2. The owner's own release procedure, given in this session or named by the `duck-setup` skill when
+   it is available; load that skill before you conclude there is none. The procedure fills what the
+   repository leaves open and replaces a repository rule only where it says so. Quote nothing from
+   it into public text.
 
 If you found a procedure, a release request authorizes what it describes as well as the merge.
 These rules still apply:

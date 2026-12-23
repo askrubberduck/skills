@@ -18,9 +18,9 @@ conditions first. Do not invent deployment states or require irrelevant
 attacks. A goal or plan with no running artifact can have premises tested but cannot claim
 runtime correctness. Instruction changes need realistic agent trials with actions and final-state
 checks; a packaging validator does not establish behavior. Run each arm with only its own text
-loaded, since an installed copy of the skill otherwise answers for the candidate. In Claude
-Code, `claude -p --setting-sources project --plugin-dir <arm>` drops the user's skills,
-hooks and instructions that `--plugin-dir` alone leaves in. A prompt that names no skill measures
+loaded, since an installed copy of the skill otherwise answers for the candidate. Drop
+the user's own skills and instructions too; `duck-setup`, when it is available, gives the flags. A
+prompt that names no skill measures
 whether the description fires. One that names it measures only the body.
 
 Attack a disposable copy for mutations or destructive tests, never the candidate checkout or live
@@ -29,7 +29,7 @@ untracked changes as [`duck-split`](../duck-split/SKILL.md) does: as a ref, not 
 copy matches the candidate before you attack. Record the pre-attack state, and restore it between
 attacks. Use isolated data, ports and process groups for crash tests. Verify no children survive
 before a restart. Point every database, queue, external API and cloud account the copy
-reaches at a disposable or stubbed endpoint, and remove live credentials. If you cannot, leave that
+reaches at a disposable or stubbed endpoint, and remove live secrets. If you cannot, leave that
 attack unattempted and say so. Preserve original uncommitted and ignored files.
 
 ## Select attacks that discriminate

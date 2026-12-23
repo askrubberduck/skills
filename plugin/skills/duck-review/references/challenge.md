@@ -1,7 +1,9 @@
 # Choose the challenge before dispatch
 
-The owner's explicit setup and repository policy constrain every config value. Select the setup once
-per stage and keep it through retries. Do not ask the owner to configure every routine call.
+The `duck-setup` skill, when it is available, reads the bracketed keys below; otherwise, use the
+defaults. The owner's explicit setup and repository policy constrain every config value. Select the
+setup once per stage and keep it through retries. Do not ask the owner to configure every routine
+call.
 
 | Setup | Default use | Evidence claim |
 |---|---|---|
@@ -34,8 +36,8 @@ effort limit. A substantiated blocker holds approval. Repair and recheck it befo
 complete review with no substantiated blocker needs no extra round. Uncertainty at the limit stays
 uncertainty, not approval or an invented defect.
 
-The run caps are `[bounds].review_rounds` and `[bounds].trust_rounds`. `dispatch.py` enforces them;
-in duckdock, the caller counts. The Broad budget is two reviews, their two cross-family
+The run caps are `[bounds].review_rounds` and `[bounds].trust_rounds`. The caller counts them, also
+where a script refuses a round past them. The Broad budget is two reviews, their two cross-family
 dispositions, and one outage retry per participant.
 
 Choose the method that separates plausible explanations: rival causes, a deletion alternative, an

@@ -13,17 +13,12 @@ Load a linked skill before you follow its named part, within existing authority.
 ## Recipe
 
 1. **Gather evidence.**
-   - **Numbers first.** Read `~/.askrubberduck/dispatches.tsv`. A pin's outage rate above 20%, or
-     its minutes drifting by half from its mean, is a lesson candidate. Each is one occurrence for
-     step 3's bar. Seats that ran as duckdock subchats have no row there; take them from the review
-     reports and stage receipts, and leave their minutes unknown.
-   - **New models.** Compare `agy models` with the pins in `~/.askrubberduck/config.toml`. Codex
-     prints no list, so the owner names its new pins. Queue each new pin through
-     [`duck-decide`](../duck-decide/SKILL.md); the owner changes that file, not this skill.
-   - **Sources.** [Mining the stores](references/mine.md) names the Claude and Codex transcript
-     stores, the row shapes, the wrappers to strip and what an extractor must report. Locate another
-     host's store before the mine, or mark the result partial and say so. Mark a missing or
-     malformed store partial too. Use recorded outcomes, review trajectories and token stats.
+   - **Setup first.** The `duck-setup` skill, when it is available, names the dispatch ledger, the
+     model pins, the transcript stores and how to tell an owner prompt from injected text. Load it
+     before you mine.
+   - **Sources.** Use recorded outcomes, review trajectories and token stats. Locate a host's
+     transcript store before the mine, or mark the result partial and say so. Mark a missing or
+     malformed store partial too.
    - **Count.** Count repeated directives, failures and tool patterns as independent owner tasks,
      not files. Fold every derived log (subagents, retries, forwarded copies) into its parent
      by event timestamp, not file mtime. Report roots and delegated logs apart. Generated prompts,
@@ -39,11 +34,12 @@ Load a linked skill before you follow its named part, within existing authority.
    - A fact, preference or project state goes to memory.
    - A defect class the doer repeated goes to `defect-classes.md`, which
      [`duck-proof`](../duck-proof/SKILL.md) reads before every pass.
-   - A rule that must bind every turn goes to the checked-in instructions doc (CLAUDE.md/AGENTS.md).
+   - A rule that must bind every turn goes to the checked-in instructions doc.
    - A rule that must never be broken, or that the doer broke although it was written, goes to a
-     check that refuses. Use a deny rule, a hook, a CI check or a script's own refusal. Keep one
-     plain sentence of the rule in the instructions doc. Propose a change to the owner's host
-     settings through [`duck-decide`](../duck-decide/SKILL.md); do not make it yourself.
+     check that refuses. Use a deny rule, the host's automatic check, a CI check or a script's own
+     refusal. Keep one plain sentence of the rule in the instructions doc. Propose a change to the
+     owner's host settings through [`duck-decide`](../duck-decide/SKILL.md); do not make it
+     yourself.
    - Discard a one-off, derivable or recorded lesson; say so.
 
 3. **Evidence bar**: Build a lesson with 2+ independent occurrences or an explicit owner directive.

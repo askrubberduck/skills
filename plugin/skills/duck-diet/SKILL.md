@@ -1,6 +1,6 @@
 ---
 name: duck-diet
-description: Put agent context, memory, and token costs on a diet without starving the essential guidance. Use when the user asks for minimum tokens, a session-cost analysis, an agent setup health check, or trimming of CLAUDE.md, AGENTS.md, or memory, when picking which model tier or agent type a stage runs on, or before a long campaign or multi-agent run.
+description: Put agent context, memory, and token costs on a diet without starving the essential guidance. Use when the user asks for minimum tokens, a session-cost analysis, an agent setup health check, or trimming of agent instruction files or memory, when picking which model tier or agent type a stage runs on, or before a long campaign or multi-agent run.
 ---
 
 # Duck Diet
@@ -29,7 +29,8 @@ requirements and required workflow evidence.
    that catches its failure. Run the check before you accept the result. Without both, no cheaper
    route is validated. On failure, examine the cause and escalate when capability is the limit; two
    failed attempts at one slice end the experiment. `[models].worker` names the model for delegated
-   workers, and `[models].explore` for read-only search. The default of both is the host's choice.
+   workers, and `[models].explore` for read-only search. `duck-setup`, when it is available,
+   reads them. The default of both is the host's choice.
    Identity and check still apply. A same-family worker is never an independent reviewer.
    Independent or high-risk judgments follow [`duck-review`](../duck-review/SKILL.md)'s
    challenge-selection policy.
@@ -39,10 +40,11 @@ requirements and required workflow evidence.
 
 ## Session cost audit
 
-Use actual host usage records; [`duck-learn`](../duck-learn/SKILL.md) owns the transcript-store
-locations and how owner tasks are told from derived logs. Count subagents and retries without
-double-counting derived logs. Report input, cached input and output usage, elapsed time, repeated
-reads/dispatches and retry outcomes. A missing field or inaccessible store is unknown, never zero.
+Use actual host usage records; `duck-setup`, when it is available, names the transcript stores, and
+[`duck-learn`](../duck-learn/SKILL.md) says how to count owner tasks. Count subagents and retries
+without double-counting derived logs. Report input, cached input and output usage, elapsed time,
+repeated reads/dispatches and retry outcomes. A missing field or inaccessible store is unknown,
+never zero.
 
 Separate measured tokens, context size and billed cost. Bytes and word counts are size proxies,
 not tokens. Cached-input volume alone does not prove the dominant billed cost; conversion needs
@@ -56,7 +58,7 @@ assumptions.
 ## Installed-config audit
 
 Examine the active host's actual configuration, instruction includes, skill/plugin discovery and
-broken links. For a health question, run the host's own diagnostics, such as `claude doctor`.
+broken links. For a health question, run the host's own diagnostics.
 Separate always-loaded content from on-demand bodies.
 
 Find duplicated or stale guidance and locate its authoritative home. Keep a reference where
@@ -69,7 +71,7 @@ Delete an instruction that:
 - tells the agent what the code or a `--help` already shows;
 - asks for care, thoroughness or deep thought;
 - repeats a rule, of the same scope and strength, that the same session already loads;
-- repeats what a linter, hook or script enforces, except one plain sentence;
+- repeats what a linter, automatic check or script enforces, except one plain sentence;
 - corrects a mistake the current model no longer makes. Test that with
   [`duck-break`](../duck-break/SKILL.md)'s agent trials first.
 
