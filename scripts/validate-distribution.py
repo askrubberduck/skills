@@ -112,7 +112,7 @@ DIRECTORY_WORDS = {
         r"\bdispatch\.py\b|\bclaude (-p|doctor|plugin)|\bcodex (exec|plugin)|\bagy\b|\bduckdock\b|"
         r"--(allowed-?tools|plugin-dir|setting-sources)|\bpython3? ", re.I),
     "an install or download command": re.compile(
-        r"\b(npm|npx|pip|pipx|uvx|brew|curl|wget)\b|\bgit clone\b|\brm -rf\b", re.I),
+        r"\b(npm|npx|pip|pipx|uvx|brew|curl|wget)\b|\bgit clone\b|\brm -rf\b|\binstall", re.I),
     "a shell block": re.compile(r"^\s*```(bash|sh|zsh|shell)\b", re.M),
 }
 
@@ -483,7 +483,7 @@ CASES: list[tuple[str, str, Callable[[Path], None]]] = [
       for kind, text in (("a settings, agent or credentials file", "Read AGENTS.md first.\n"),
                          ("a hook", "Add a hook.\n"), ("a variable", "Write to $SP.\n"),
                          ("a script or another agent's command", "Run dispatch.py.\n"),
-                         ("an install or download command", "Use npx.\n"),
+                         ("an install or download command", "Drop installed dependencies.\n"),
                          ("a shell block", "```bash\nls\n```\n"))),
     *((f"plugin {name} is scanned", f"{name}: the plugin directory refuses", mutate) for name, mutate in (
         ("skills/duck-scan/agents/openai.yaml", lambda c: edit(
