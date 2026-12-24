@@ -18,7 +18,7 @@ conditions first. Do not invent deployment states or require irrelevant
 attacks. A goal or plan with no running artifact can have premises tested but cannot claim
 runtime correctness. Instruction changes need realistic agent trials with actions and final-state
 checks; a packaging validator does not establish behavior. Run each arm with only its own text
-loaded, since an installed copy of the skill otherwise answers for the candidate. Drop
+loaded, since the user's own copy of the skill otherwise answers for the candidate. Drop
 the user's own skills and instructions too; `duck-setup`, when it is available, gives the flags. A
 prompt that names no skill measures
 whether the description fires. One that names it measures only the body.

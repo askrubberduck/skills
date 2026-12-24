@@ -11,7 +11,7 @@
       "name": "askrubberduck",
       "displayName": "Ask Rubber Duck",
       "description": "Make the work prove itself. Challenge the goal, cut the clutter, and check what actually happened.",
-      "version": "3.26.0",
+      "version": "3.26.1",
       "source": "./",
       "skills": ["./plugin/skills/", "./setup/"],
       "category": "development",

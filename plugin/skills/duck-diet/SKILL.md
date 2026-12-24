@@ -55,7 +55,7 @@ Tie each recommendation to an observed source of waste and a check that useful b
 Claim savings only from a before/after comparison on equivalent work. Label estimates and their
 assumptions.
 
-## Installed-config audit
+## Active-config audit
 
 Examine the active host's actual configuration, instruction includes, skill/plugin discovery and
 broken links. For a health question, run the host's own diagnostics.

@@ -14,7 +14,7 @@ Load a linked skill before you follow its named part, within existing authority.
 
 1. Run [`duck-scan`](../duck-scan/SKILL.md) to list every registry's items; it owns the registry
    locator. Include blocked delivery items and stale active-work directories. If that skill is not
-   installed, say so and ask once where the backlog is; never guess.
+   available, say so and ask once where the backlog is; never guess.
 2. For each item, argue **against its existence** first (the existence check). Give one verdict:
    - **CLOSE NOW**: If satisfied, obsolete or superseded, close it with evidence (commit,
      shipped PR, doc), not a recollection.
