@@ -34,17 +34,17 @@ Load a linked skill before you follow its named part, within existing authority.
      report each Unverified branch until the owner names it.
 3. Delete, after `git status --short --untracked-files=all --ignored` on the worktree. Plain
    `git status` hides ignored files, and `git worktree remove` takes every untracked and ignored
-   file with it. Drop entries reproducible from tracked content (build output, caches,
-   dependency folders) that the repo's ignore rules name as artifacts. Every other `??` or
-   `!!` entry first gets an explicit keep-or-delete decision: **unknown means keep, and only the
-   owner may decide to delete one**. Queue it through [`duck-decide`](../duck-decide/SKILL.md), and
+   file with it. Drop entries reproducible from tracked content (build output, caches, vendored
+   libraries) that the repo's ignore rules name as artifacts. Every other untracked or ignored
+   entry first gets an explicit keep-or-delete decision: **unknown means keep, and only the owner
+   may decide to delete one**. Queue it through [`duck-decide`](../duck-decide/SKILL.md), and
    keep the file until the owner decides.
    When nothing in the worktree remains marked keep, run `git worktree remove <path>`,
    `git branch -D <branch>` per the classification, and `git worktree prune`.
 4. Scratch dirs: find ad-hoc temp dirs outside the sanctioned scratchpad (`<repo>-tmp*` in the home
    directory, `<repo>*` in the system temp directory, stray review-tmp dirs). The scratchpad
    is disposable; never sweep it per file. A non-git dir has no merge evidence. Inventory every
-   entry, hidden ones included (`ls -laR`), and give each step 3's keep-or-delete decision. Delete
+   entry, hidden and nested ones included, and give each step 3's keep-or-delete decision. Delete
    the dir only when nothing in it remains marked keep.
 5. `.gitignore` audit: confirm that worktree dirs (`.worktrees/`), build output and local-config
    paths are listed and ignored. Sanity-check with `git status --ignored`.

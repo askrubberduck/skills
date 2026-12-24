@@ -113,6 +113,8 @@ DIRECTORY_WORDS = {
         r"--(allowed-?tools|plugin-dir|setting-sources)|\bpython3? ", re.I),
     "an install or download command": re.compile(
         r"\b(npm|npx|pip|pipx|uvx|brew|curl|wget)\b|\bgit clone\b|\brm -rf\b|\binstall", re.I),
+    # Claude Code runs !`…` when it loads a skill; the git status mark !! in backticks looks the same.
+    "a line that runs on load": re.compile(r"!`"),
     "a shell block": re.compile(r"^\s*```(bash|sh|zsh|shell)\b", re.M),
 }
 
@@ -484,6 +486,7 @@ CASES: list[tuple[str, str, Callable[[Path], None]]] = [
                          ("a hook", "Add a hook.\n"), ("a variable", "Write to $SP.\n"),
                          ("a script or another agent's command", "Run dispatch.py.\n"),
                          ("an install or download command", "Drop installed dependencies.\n"),
+                         ("a line that runs on load", "Keep every `!!` entry.\n"),
                          ("a shell block", "```bash\nls\n```\n"))),
     *((f"plugin {name} is scanned", f"{name}: the plugin directory refuses", mutate) for name, mutate in (
         ("skills/duck-scan/agents/openai.yaml", lambda c: edit(
